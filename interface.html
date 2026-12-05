@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>S8 → EOS v2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#121417;--pan:#1b1e23;--pan2:#23272e;--line:#2f343c;--txt:#e6e8eb;--dim:#8b929c;
+--acc:#f2a33a;--ok:#3ec46d;--bad:#e5484d;--learn:#4aa3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--pan);flex-wrap:wrap}
+header h1{font-size:18px;margin:0 8px 0 0;letter-spacing:.5px}
+header h1 b{color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--pan2);font-size:12px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad)}
+.dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.dot.shift{background:var(--acc)}
+.dot.off{background:#555}
+main{display:grid;grid-template-columns:350px 1fr;gap:16px;padding:16px 20px}
+section{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:14px}
+section h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dim)}
+label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
+label.inl{display:flex;align-items:center;gap:6px;color:var(--txt);font-size:13px}
+input,select{width:100%;background:var(--pan2);border:1px solid var(--line);color:var(--txt);padding:6px 8px;border-radius:5px;font:inherit}
+input[type=checkbox]{width:auto}
+input:focus,select:focus{outline:1px solid var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{background:var(--pan2);color:var(--txt);border:1px solid var(--line);padding:6px 12px;border-radius:5px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+button.learn{border-color:var(--learn);color:var(--learn)}
+button.learning{background:var(--learn);color:#111;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:.55}}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cmd{font:15px ui-monospace,Menlo,Consolas,monospace;background:#000;color:#ffd27a;padding:10px;border-radius:5px;min-height:40px;white-space:pre-wrap}
+.log{font:12px ui-monospace,Menlo,Consolas,monospace;background:#0b0c0e;height:240px;overflow:auto;padding:8px;border-radius:5px;color:#9fb3c8}
+.log div{white-space:nowrap}
+.hint{font-size:12px;color:var(--dim);margin-top:8px}
+.hint b{color:var(--txt)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;text-transform:uppercase;color:var(--dim);padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:4px;border-bottom:1px solid var(--pan2);vertical-align:middle}
+td input,td select{padding:4px 6px}
+tr.active td{background:rgba(242,163,58,.18)}
+tr.pressed td:nth-child(2){box-shadow:inset 0 0 0 1px var(--learn)}
+tr.nosrc td:first-child{border-left:3px solid var(--dim)}
+tr.hassrc td:first-child{border-left:3px solid var(--ok)}
+tr.shiftrow td:first-child{border-left:3px solid var(--acc)}
+.srcbox{display:flex;gap:4px;align-items:center}
+.srcbox select{min-width:170px}
+.opt{display:flex;gap:4px}
+.opt input{width:62px}
+.opt select{width:96px}
+.small{width:auto;padding:4px 8px;font-size:12px}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.tools .sp{flex:1}
+.filter{max-width:240px}
+.right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.left{display:flex;flex-direction:column;gap:16px}
+.ips{font:12px ui-monospace,monospace;color:var(--acc)}
+.screens{display:flex;gap:12px;flex-wrap:wrap}
+.screens figure{margin:0}
+.screens img{width:480px;max-width:100%;image-rendering:pixelated;border:6px solid #000;border-radius:6px;background:#000;display:block}
+.screens figcaption{font-size:11px;color:var(--dim);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+details summary{cursor:pointer;color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.probe{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px}
+.probe>div{width:110px}
+.warn{background:rgba(229,72,77,.12);border:1px solid var(--bad);color:#ffb4b6;padding:8px 10px;border-radius:6px;font-size:12px;margin-top:8px}
+.leddot{font-size:10px;color:var(--ok)}
+/* ---------- Façade S8 ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:-1px}
+.tab{padding:8px 16px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:var(--pan2);color:var(--dim);cursor:pointer;font-weight:600}
+.tab.on{background:var(--pan);color:var(--acc)}
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:none;border-radius:0;padding:5px 14px}
+.seg button.on{background:var(--acc);color:#111;font-weight:600}
+.stagewrap{position:relative;width:100%;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:712px;transform-origin:0 0;
+  background:linear-gradient(#26292f,#1c1e22);border-radius:14px;border:1px solid #3a3f47}
+.zone{position:absolute;border:1px solid #33373e;border-radius:10px;background:rgba(0,0,0,.12)}
+.zl{position:absolute;font:600 10px system-ui;letter-spacing:1.5px;color:#6d7580;text-transform:uppercase;transform:translateX(-50%);white-space:nowrap}
+.ctl{position:absolute;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;user-select:none;color:#c9ced6;transition:box-shadow .08s,border-color .08s,background .08s}
+.ctl .nm{font:600 9px system-ui;letter-spacing:.5px;color:#8d96a2;line-height:1;white-space:nowrap}
+.ctl .lb{font:700 11px system-ui;color:var(--acc);line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.ctl.key,.ctl.display-key,.ctl.cue{background:#121418;border:1px solid #3c424b;border-radius:5px}
+.ctl.pad{background:#0f1113;border:1px solid #3c424b;border-radius:7px}
+.ctl.dial{border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a4f57,#24272c 70%);border:1px solid #555b64}
+.ctl.dial .ind{position:absolute;left:50%;top:4px;width:2px;height:30%;background:#d9dde3;transform-origin:50% 160%;margin-left:-1px;border-radius:1px}
+.ctl.dial .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font-size:10px;width:100px;text-align:center}
+.ctl.dial .nm{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px}
+.ctl.fader,.ctl.crossfader{background:transparent}
+.ctl.fader .track{position:absolute;left:50%;top:4px;bottom:4px;width:4px;margin-left:-2px;background:#08090a;border-radius:2px}
+.ctl.fader .cap{position:absolute;left:0;right:0;height:14px;background:linear-gradient(#e4e7eb,#9aa1aa);border-radius:3px;border:1px solid #222;margin-top:-7px}
+.ctl.fader .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px;font-size:10px;width:96px;text-align:center}
+.ctl.fader .nm{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:1px}
+.ctl.crossfader .track{position:absolute;top:50%;left:6px;right:6px;height:4px;margin-top:-2px;background:#08090a;border-radius:2px}
+.ctl.crossfader .cap{position:absolute;top:2px;bottom:2px;width:16px;margin-left:-8px;background:linear-gradient(90deg,#e4e7eb,#9aa1aa);border-radius:3px;border:1px solid #222}
+.ctl.crossfader .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:200px;text-align:center}
+.ctl.crossfader .nm{position:absolute;bottom:100%;left:50%;transform:translateX(-50%)}
+.ctl.dial .lb,.ctl.fader .lb,.ctl.crossfader .lb{max-width:none}
+.ctl.touchstrip{background:#0b0c0e;border:1px solid #3c424b;border-radius:9px;overflow:hidden;flex-direction:row;gap:10px}
+.ctl.touchstrip .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2b6fd6,#4aa3ff);opacity:.85}
+.ctl.touchstrip .lb,.ctl.touchstrip .nm{position:relative}
+.ctl.display-screen{background:#000;border:6px solid #050505;border-radius:6px;cursor:default;padding:0}
+.ctl.display-screen img{width:100%;height:100%;display:block;image-rendering:auto}
+.ctl.nohid{opacity:.35;cursor:default}
+.ctl:not(.mapped):not(.display-screen) .nm{color:#6c737d}
+.ctl.mapped{border-color:#6a5a3a}
+.ctl.sel{outline:2px solid var(--learn);outline-offset:3px;z-index:2}
+.ctl.pressed{background:#2c3a52 !important;border-color:var(--learn) !important}
+.ctl.led-dim{box-shadow:0 0 0 1px var(--ledc),0 0 5px -1px var(--ledc)}
+.ctl.led-on{box-shadow:0 0 0 2px var(--ledc),0 0 14px 1px var(--ledc);border-color:var(--ledc)}
+.ctl.pad.led-dim{background:color-mix(in srgb,var(--ledc) 22%,#0f1113)}
+.ctl.pad.led-on{background:color-mix(in srgb,var(--ledc) 70%,#0f1113)}
+.ctl.pad.led-on .lb,.ctl.pad.led-on .nm{color:#111}
+.chname{position:absolute;font:800 15px system-ui;color:#9aa3ae;text-align:center;width:76px}
+/* éditeur */
+.editor{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--pan2)}
+.editor h3{margin:0 0 2px;font-size:16px}
+.editor .sub{color:var(--dim);font-size:12px;margin-bottom:10px}
+.inblock{border-top:1px solid var(--line);padding:10px 0 4px}
+.inblock h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);display:flex;align-items:center;gap:10px}
+.mcard{display:grid;grid-template-columns:1.2fr .8fr 1.5fr 1.3fr 1.4fr auto;gap:6px;align-items:end;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:6px}
+.mcard.shiftrow{border-left:3px solid var(--acc)}
+.mcard label{margin:0 0 2px}
+.mcard .acts{display:flex;gap:4px}
+.ledline{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.ledline select,.ledline input{width:auto}
+.empty{color:var(--dim);font-size:13px;padding:4px 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>TRAKTOR <b>S8</b> → ETC <b>EOS</b> <span style="font-size:12px;color:var(--dim)" id="ver">v?</span></h1>
+  <span class="badge"><span class="dot" id="dHid"></span>S8 commandes</span>
+  <span class="badge"><span class="dot" id="dDisp"></span>S8 écrans</span>
+  <span class="badge"><span class="dot" id="dEos"></span>Eos <span id="eosTxt">—</span></span>
+  <span class="badge"><span class="dot" id="dShift"></span>SHIFT</span>
+  <span class="badge" id="simBadge" style="display:none;color:var(--acc)">SIMULATION</span>
+</header>
+<main>
+<div class="left">
+  <section>
+    <h2>Console Eos</h2>
+    <label>IP de la console</label>
+    <input id="eos_ip">
+    <div class="row2">
+      <div><label>Port envoi (Eos RX)</label><input id="eos_port" type="number"></div>
+      <div><label>Port retour (Eos TX)</label><input id="local_port" type="number"></div>
+    </div>
+    <div class="row2">
+      <div><label>Utilisateur OSC</label><input id="eos_user" type="number" min="-1" max="99"></div>
+      <div><label>Faders OSC (banque 1)</label><input id="fader_count" type="number" min="1" max="100"></div>
+    </div>
+    <div class="btns">
+      <button class="pri" onclick="saveCfg().then(()=>post('/api/connect_eos'))">Connecter Eos</button>
+      <button onclick="post('/api/disconnect_eos')">Déconnecter</button>
+    </div>
+    <div class="hint">IP de cet ordinateur (à mettre en <b>OSC TX IP</b> sur l'Eos) :<br><span class="ips" id="ips"></span></div>
+  </section>
+
+  <section>
+    <h2>Traktor Kontrol S8</h2>
+    <div class="btns" style="margin-top:0">
+      <button class="pri" onclick="post('/api/connect_s8')">Connecter le S8</button>
+      <button onclick="post('/api/disconnect_s8')">Libérer</button>
+    </div>
+    <div class="btns">
+      <button onclick="post('/api/release_ni').then(()=>setTimeout(()=>post('/api/connect_s8'),1500))" title="Arrête NIHardwareAgent, puis reconnecte">Arrêter l'agent NI</button>
+      <button onclick="post('/api/release_ni',{give_back:true})" title="Relance l'agent NI pour Traktor">Rendre le S8 à Traktor</button>
+    </div>
+    <label class="inl" style="margin-top:12px"><input type="checkbox" id="screens" onchange="saveCfg()"> Utiliser les écrans</label>
+    <div class="row2">
+      <div><label>Images / seconde</label><input id="screen_fps" type="number" min="1" max="30" onchange="saveCfg()"></div>
+      <div><label>Init écran (octet 8)</label>
+        <select id="screen_byte8" onchange="saveCfg()"><option value="100">0x64</option><option value="80">0x50</option><option value="20">0x14</option></select></div>
+    </div>
+    <label class="inl"><input type="checkbox" id="swap_rb" onchange="saveCfg()"> Inverser rouge / bleu (si couleurs fausses)</label>
+    <label class="inl"><input type="checkbox" id="splash" onchange="saveCfg()"> Écran d'accueil à la connexion</label>
+    <div class="btns"><button class="small" onclick="post('/api/screen_init')">Réinitialiser les écrans</button>
+      <button class="small" onclick="post('/api/splash')">Rejouer l'accueil</button></div>
+    <div id="libwarn"></div>
+  </section>
+
+  <section>
+    <h2>Veille (personnage)</h2>
+    <label class="inl" style="margin-top:0"><input type="checkbox" id="idle" onchange="saveCfg()"> Animation quand il n'y a aucune activité</label>
+    <div class="row2">
+      <div><label>Délai (minutes)</label><input id="idle_delay_min" type="number" min="0.25" step="0.25" onchange="saveCfg()"></div>
+      <div><label>Vitesse (px / s)</label><input id="idle_speed" type="number" min="10" max="400" onchange="saveCfg()"></div>
+    </div>
+    <div class="row2">
+      <div><label>Taille (px de haut)</label><input id="idle_height" type="number" min="40" max="268" onchange="saveCfg()"></div>
+      <div><label>Fond</label><select id="idle_bg" onchange="saveCfg()"><option value="dim">Interface assombrie</option><option value="black">Noir</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label>Arrêts (% des traversées)</label><input id="idle_pause_prob" type="number" min="0" max="100" onchange="saveCfg()"></div>
+      <div></div>
+    </div>
+    <label class="inl"><input type="checkbox" id="idle_wake_swallow" onchange="saveCfg()"> Le contact qui réveille n'envoie rien à l'Eos</label>
+    <div class="btns"><button class="small" onclick="post('/api/idle_test')">▶ Tester l'animation</button>
+      <button class="small" onclick="post('/api/idle_stop')">■ Arrêter</button>
+      <span class="hint" id="idleTxt" style="margin:0;align-self:center"></span></div>
+  </section>
+
+  <section>
+    <h2>Ligne de commande Eos</h2>
+    <div class="cmd" id="cmd"></div>
+    <div class="btns">
+      <input id="raw" placeholder="/eos/cmd Chan 1 Full#" style="flex:1">
+      <button onclick="sendRaw()">Envoyer</button>
+    </div>
+  </section>
+  <section>
+    <h2>Moniteur</h2>
+    <div class="log" id="log"></div>
+  </section>
+</div>
+
+<div class="right">
+  <section>
+    <h2>Écrans du S8 (aperçu en direct)</h2>
+    <div class="screens">
+      <figure><img id="scr0" src="/api/screen/0.png" alt=""><figcaption>Écran gauche</figcaption></figure>
+      <figure><img id="scr1" src="/api/screen/1.png" alt=""><figcaption>Écran droit</figcaption></figure>
+    </div>
+  </section>
+
+  <div>
+  <div class="tabs"><div class="tab on" data-t="facade" onclick="showTab('facade')">Façade S8</div>
+    <div class="tab" data-t="list" onclick="showTab('list')">Liste détaillée</div></div>
+  <section id="facadeSec" style="border-top-left-radius:0">
+    <div class="fbar">
+      <span class="seg" id="layerSeg"><button data-l="normal" class="on" onclick="setLayer('normal')">Couche normale</button><button data-l="shift" onclick="setLayer('shift')">Couche SHIFT</button></span>
+      <label class="inl" style="margin:0"><input type="checkbox" checked onchange="autoSel=this.checked"> Sélection automatique en touchant le S8</label>
+      <span style="flex:1"></span>
+      <span class="hint" style="margin:0">Orange = action assignée · halo = LED (faible / forte) · bleu = appui en cours</span>
+    </div>
+    <div class="stagewrap" id="stagewrap"><div class="stage" id="stage"></div></div>
+    <div class="editor" id="editor"></div>
+  </section>
+  <section id="listSec" style="display:none;border-top-left-radius:0">
+    <h2>Assignations</h2>
+    <div class="tools">
+      <button onclick="addRow()">+ Ajouter</button>
+      <input class="filter" id="filter" placeholder="Filtrer…" oninput="render()">
+      <span class="sp"></span>
+      <a href="/api/export"><button>Exporter</button></a>
+      <button onclick="document.getElementById('imp').click()">Importer</button>
+      <input type="file" id="imp" accept=".json" hidden onchange="importFile(this)">
+      <button onclick="if(confirm('Remettre le modèle par défaut ? Les assignations actuelles seront perdues.'))post('/api/reset').then(()=>load(true))">Modèle par défaut</button>
+    </div>
+    <div class="hint" style="margin:0 0 10px">Choisis la source dans la liste, ou clique <b>Apprendre</b> puis touche le contrôle du S8.
+    Les knobs et faders sous les écrans (K1–K4, F1–F4) s'affichent en bas de l'écran correspondant. <span class="leddot">●</span> = LED connue.</div>
+    <table>
+      <thead><tr><th>Nom (écran)</th><th>Source S8</th><th>Couche</th><th>Action</th><th>Cible</th><th>Options</th><th>LED</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </section>
+
+  </div>
+  <section>
+    <details>
+      <summary>Sonde LED (trouver les LED non répertoriées)</summary>
+      <div class="hint">Allume un octet d'un rapport LED pour identifier une LED. Note l'adresse (ex. <b>80:33</b>) et mets-la dans le champ LED de l'assignation.</div>
+      <div class="probe">
+        <div><label>Rapport</label><select id="pr"><option>80</option><option>81</option><option>82</option></select></div>
+        <div><label>Octet</label><input id="po" type="number" min="1" max="118" value="25"></div>
+        <div><label>Valeur</label><select id="pv"><option value="127">Fort</option><option value="20">Faible</option><option value="0">Éteint</option></select></div>
+        <button onclick="probe()">Appliquer</button>
+        <button onclick="$('po').value=+$('po').value-1;probe()">◀</button>
+        <button onclick="$('po').value=+$('po').value+1;probe()">▶</button>
+      </div>
+    </details>
+  </section>
+</div>
+</main>
+
+<datalist id="keys">
+  <option>go_0</option><option>stop</option><option>back</option><option>enter</option><option>clear_cmd</option>
+  <option>at</option><option>thru</option><option>full</option><option>out</option><option>+</option><option>-</option>
+  <option>next</option><option>last</option><option>chan</option><option>group</option><option>cue</option><option>sub</option>
+  <option>record</option><option>update</option><option>delete</option><option>copy_to</option><option>label</option>
+  <option>select_last</option><option>select_active</option><option>highlight</option><option>sneak</option>
+  <option>home</option><option>level</option><option>time</option><option>delay</option><option>macro</option>
+  <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+  <option>6</option><option>7</option><option>8</option><option>9</option><option>.</option>
+</datalist>
+<datalist id="params">
+  <option>intensity</option><option>pan</option><option>tilt</option><option>zoom</option><option>edge</option>
+  <option>iris</option><option>focus</option><option>red</option><option>green</option><option>blue</option>
+  <option>white</option><option>amber</option><option>cyan</option><option>magenta</option><option>yellow</option>
+  <option>cto</option><option>gobo_select</option><option>shutter_strobe</option>
+  <option>fine/intensity</option><option>coarse/pan</option><option>coarse/tilt</option><option>fine/pan</option><option>fine/tilt</option>
+</datalist>
+
+<script>
+let S=null, since=0, maps=[], dirtyCfg=true, saveT=null, CTRL={}, ctrlOpts='';
+const $=id=>document.getElementById(id);
+const post=(u,b={})=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HINT={key:'go_0, enter, full…',fader:'1/3',fire:'1/3',sub:'n° sub',wheel:'intensity, pan…',
+param:'intensity, pan…',newcmd:'Chan 1 Full#',cmd:'Thru 10#',osc:'/eos/…',shift:''};
+const CFG=['eos_ip','eos_port','local_port','eos_user','fader_count','screen_fps','screen_byte8'];
+
+function buildCtrl(){
+  CTRL={}; const groups={};
+  for(const c of S.controls){ CTRL[c.id]=c; (groups[c.group]=groups[c.group]||[]).push(c); }
+  ctrlOpts='<option value="">— aucune —</option>'+Object.entries(groups).map(([g,l])=>
+    `<optgroup label="${g}">`+l.sort((a,b)=>a.label.localeCompare(b.label,'fr',{numeric:true}))
+      .map(c=>`<option value="${c.id}">${esc(c.label)}${c.led?' ●':''}</option>`).join('')+'</optgroup>').join('');
+}
+
+async function load(full){
+  const r=await fetch('/api/state?since='+since); S=await r.json();
+  if(!ctrlOpts) buildCtrl();
+  if(full || !maps.length){ maps=S.cfg.mappings; render(); facadeLabels(); renderEditor(); }
+  $('dHid').className='dot'+(S.hid_ok?' on':'');
+  $('dDisp').className='dot'+(S.disp_ok?' on':(S.cfg.screens?'':' off'));
+  $('dEos').className='dot'+(S.eos_ok?' on':'');
+  $('eosTxt').textContent=S.eos_ok?'en ligne':(S.osc_on?'pas de réponse':'—');
+  $('dShift').className='dot'+(S.shift?' shift':' off');
+  $('simBadge').style.display=S.sim?'':'none';
+  $('ver').textContent='v'+(S.version||'2.0');
+  $('cmd').textContent=S.cmdline||'';
+  $('idleTxt').textContent=S.idle_on?'en veille':(S.cfg.idle!==false?`veille dans ${Math.floor(S.idle_in/60)} min ${String(S.idle_in%60).padStart(2,'0')} s`:'désactivée');
+  $('ips').textContent=(S.local_ips||[]).join('   ')||'?';
+  if(dirtyCfg){ fillCfg(); dirtyCfg=false; }
+  const miss=[]; if(!S.libs.hid) miss.push('hidapi'); if(!S.libs.usb) miss.push('pyusb');
+  $('libwarn').innerHTML=miss.length?`<div class="warn">Modules manquants : ${miss.join(', ')} — relance le lanceur.</div>`:'';
+  if(S.log.length){
+    const L=$('log'); const atBottom=L.scrollTop+L.clientHeight>=L.scrollHeight-4;
+    for(const [id,t] of S.log){ since=id; const d=document.createElement('div'); d.textContent=t; L.appendChild(d); }
+    while(L.children.length>400) L.removeChild(L.firstChild);
+    if(atBottom) L.scrollTop=L.scrollHeight;
+  }
+  const learning=document.querySelector('button.learning');
+  if(learning && learning.dataset.id!==S.learn){ maps=S.cfg.mappings; render(); facadeLabels(); renderEditor(); }
+  facadeLive();
+  document.querySelectorAll('#tb tr').forEach(tr=>{
+    tr.classList.toggle('active',S.active.includes(tr.dataset.id));
+    tr.classList.toggle('pressed',S.pressed.includes(tr.dataset.src));
+  });
+}
+
+function fillCfg(){
+  const c=S.cfg;
+  for(const k of CFG) $(k).value=c[k];
+  $('idle').checked=c.idle!==false; $('idle_wake_swallow').checked=c.idle_wake_swallow!==false;
+  $('idle_delay_min').value=(c.idle_delay??180)/60; $('idle_speed').value=c.idle_speed??90;
+  $('idle_height').value=c.idle_height??150; $('idle_pause_prob').value=c.idle_pause_prob??75; $('idle_bg').value=c.idle_bg||'dim';
+  $('screens').checked=!!c.screens; $('swap_rb').checked=!!c.swap_rb; $('splash').checked=c.splash!==false;
+}
+function saveCfg(){
+  const b={}; for(const k of CFG) b[k]=$(k).value;
+  b.idle=$('idle').checked; b.idle_wake_swallow=$('idle_wake_swallow').checked;
+  b.idle_delay=Math.round(parseFloat($('idle_delay_min').value||3)*60); b.idle_speed=$('idle_speed').value;
+  b.idle_height=$('idle_height').value; b.idle_pause_prob=$('idle_pause_prob').value; b.idle_bg=$('idle_bg').value;
+  b.screens=$('screens').checked; b.swap_rb=$('swap_rb').checked; b.splash=$('splash').checked;
+  return post('/api/config',b);
+}
+
+function render(){
+  if(!S) return;
+  const f=$('filter').value.toLowerCase();
+  $('tb').innerHTML=maps.map((m,i)=>{
+    const c=CTRL[m.src]||null;
+    if(f && !(m.label+' '+m.target+' '+m.action+' '+(c?c.label:'')).toLowerCase().includes(f)) return '';
+    const learning=S.learn===m.id;
+    const list=m.action==='key'?'keys':(m.action==='wheel'||m.action==='param')?'params':'';
+    let opts='';
+    if(m.action==='wheel') opts=`<input type="number" step="any" value="${m.scale}" title="Crans par pas (knob/fader : crans pour toute la course). Négatif = inversé." onchange="upd(${i},'scale',+this.value)">`;
+    else if(['fader','sub','param','osc'].includes(m.action)) opts=`<input type="number" step="any" value="${m.min}" title="Min (inverser : min 1 / max 0)" onchange="upd(${i},'min',+this.value)"><input type="number" step="any" value="${m.max}" title="Max" onchange="upd(${i},'max',+this.value)">`;
+    if(c && c.kind==='pad') opts+=`<select title="Couleur du pad" onchange="upd(${i},'color',this.value)">${S.palette.map(p=>`<option ${p===m.color?'selected':''}>${p}</option>`).join('')}</select>`;
+    const curMode=m.led_mode||(m.led===false?'off':(m.action==='key'&&m.target==='go_0'?'go':(m.action==='shift'?'shift':'press')));
+    const ledCell = c && c.led ? `<select style="width:110px" onchange="upd(${i},'led_mode',this.value);maps[${i}].led=this.value!=='off'">${Object.entries(S.led_modes||{}).map(([k,v])=>`<option value="${k}" ${k===curMode?'selected':''}>${esc(v)}</option>`).join('')}</select>`
+      : `<input style="width:64px" placeholder="80:33" title="Adresse LED (sonde)" value="${esc(m.led_addr||'')}" onchange="upd(${i},'led_addr',this.value.trim())">`;
+    const cls=(m.src?'hassrc':'nosrc')+(m.layer==='shift'?' shiftrow':'');
+    return `<tr data-id="${m.id}" data-src="${m.src||''}" class="${cls}">
+      <td><input value="${esc(m.label)}" onchange="upd(${i},'label',this.value)"></td>
+      <td><div class="srcbox"><select onchange="upd(${i},'src',this.value||null,true)">${ctrlOpts.replace(`value="${m.src}"`,`value="${m.src}" selected`)}</select>
+        <button class="small ${learning?'learning':'learn'}" data-id="${m.id}" onclick="learn('${m.id}')">${learning?'Touche…':'Apprendre'}</button></div></td>
+      <td><select onchange="upd(${i},'layer',this.value,true)" ${m.action==='shift'?'disabled':''}>
+        <option value="normal" ${m.layer!=='shift'?'selected':''}>Normal</option>
+        <option value="shift" ${m.layer==='shift'?'selected':''}>Shift</option></select></td>
+      <td><select onchange="upd(${i},'action',this.value,true)">${Object.entries(S.actions).map(([k,v])=>`<option value="${k}" ${k===m.action?'selected':''}>${esc(v)}</option>`).join('')}</select></td>
+      <td><input value="${esc(m.target)}" ${list?`list="${list}"`:''} placeholder="${HINT[m.action]||''}" ${m.action==='shift'?'disabled':''} onchange="upd(${i},'target',this.value)"></td>
+      <td><div class="opt">${opts}</div></td>
+      <td>${ledCell}</td>
+      <td style="white-space:nowrap"><button class="small" title="Tester l'envoi" onclick="post('/api/test',{id:'${m.id}'})">▶</button>
+        <button class="small" title="Dupliquer (ex. pour la couche Shift)" onclick="dup(${i})">⧉</button>
+        <button class="small" title="Supprimer" onclick="del(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function upd(i,k,v,re){ maps[i][k]=v; save(); if(re) render(); if(typeof facadeLabels==='function'){ facadeLabels(); renderEditor(); } }
+function save(){ clearTimeout(saveT); saveT=setTimeout(()=>post('/api/mappings',{mappings:maps}),250); }
+function del(i){ if(confirm('Supprimer « '+maps[i].label+' » ?')){ maps.splice(i,1); save(); render(); facadeLabels(); } }
+function newId(){ return Math.random().toString(16).slice(2,10); }
+function dup(i){ const m=JSON.parse(JSON.stringify(maps[i])); m.id=newId(); m.layer=maps[i].layer==='shift'?'normal':'shift'; maps.splice(i+1,0,m); save(); render(); }
+function addRow(){
+  maps.push({id:newId(),label:'Nouveau',src:null,layer:'normal',action:'key',target:'',scale:1,min:0,max:1,led:true,color:'WHITE',led_addr:''});
+  save(); render(); $('tb').lastElementChild.querySelector('input').focus();
+}
+async function learn(id){
+  clearTimeout(saveT); await post('/api/mappings',{mappings:maps});
+  await post('/api/learn',{id}); await load(); render();
+}
+function sendRaw(){
+  const p=$('raw').value.trim().split(/\s+/); if(!p[0]) return;
+  const addr=p.shift(); const rest=p.join(' ');
+  let args=[]; if(rest){ args = p.every(x=>!isNaN(+x)) ? p.map(Number) : [rest]; }
+  post('/api/raw',{addr,args});
+}
+function probe(){ post('/api/ledprobe',{report:$('pr').value,offset:+$('po').value,value:+$('pv').value}); }
+$('raw').addEventListener('keydown',e=>{ if(e.key==='Enter') sendRaw(); });
+function importFile(inp){
+  const fr=new FileReader(); fr.onload=()=>{ try{ const d=JSON.parse(fr.result); maps=Array.isArray(d)?d:d.mappings; save(); render(); }catch(e){ alert('Fichier invalide'); } };
+  fr.readAsText(inp.files[0]); inp.value='';
+}
+// aperçu des écrans
+function refreshScreens(){
+  for(const s of [0,1]){ const im=new Image(); im.onload=()=>{$('scr'+s).src=im.src; refreshFacadeScreens();}; im.src=`/api/screen/${s}.png?t=${Date.now()}`; }
+}
+// ======================= FAÇADE S8 =======================
+let LAY=null, INPUTS={}, IN2PHYS={}, PALCSS={}, selPhys=null, viewLayer='normal', autoSel=true, lastTouchSeen=0, facadeBuilt=false;
+const ROLE={button:'Appui',pad:'Appui',touch:'Toucher',analog:'Position',encoder:'Rotation',strip:'Position'};
+
+// positions [x,y,w,h] sur une scène de 1600×712
+function deckPos(side){
+  const R=side==='right', P={}, ox=R?1010:10, mx=R?20:100;     // ox : origine du deck, mx : origine de la zone principale
+  const put=(id,x,y,w,h)=>P[side+'.'+id]=[ox+x,y,w,h];
+  // FX
+  for(let k=1;k<=4;k++){ const x=(R?40:100)+(k-1)*120; put('fx_knob_'+k,x,22,48,48); put('fx_button_'+k,x-4,82,56,22); }
+  put('fx_select',R?506:10,52,64,26);
+  // affichage
+  put('browse',R?514:14,138,52,52); put('back',R?510:10,206,60,26);
+  const k1=R?36:86, scr=R?90:140, k5=R?398:448;
+  for(let i=0;i<4;i++){ put('display_btn_'+(i+1),k1,128+i*40,46,32); put('display_btn_'+(i+5),k5,128+i*40,46,32); }
+  put('display_screen',scr,124,300,170);
+  // colonne latérale
+  const sx=R?506:10;
+  [['capture',312],['edit',344]].forEach(([n,y])=>put(n,sx,y,64,26));
+  put('loop_encoder',sx+4,384,56,56);
+  [['hotcue',452],['loop',484],['freeze',516],['remix',548],['flux',580]].forEach(([n,y])=>put(n,sx,y,64,26));
+  put('deck_switch',sx,624,64,32);
+  // performance + pads + touchstrip + transport
+  for(let k=1;k<=4;k++){ const x=mx+(k-1)*120; put('deck_knob_'+k,x+22,322,46,46); put('deck_on_'+k,x+12,386,66,20); put('slot_fader_'+k,x+32,422,26,70); }
+  for(let i=0;i<8;i++){ put('pad_'+(i+1),mx+(i%4)*120,510+Math.floor(i/4)*56,104,50); }
+  put('touchstrip',mx,622,464,16);
+  ['shift','sync','cue','play'].forEach((n,i)=>put(n,mx+i*120,644,104,40));
+  return P;
+}
+function mixerPos(){
+  const P={}, ox=600, put=(id,x,y,w,h)=>P['mixer.'+id]=[ox+x,y,w,h];
+  put('mic1',10,40,52,24); put('main',76,30,44,44); put('mic2',134,40,52,24); put('snap',262,40,60,24); put('quantize',332,40,66,24);
+  const cols={c:6,a:86,b:248,d:328};
+  for(const [ch,x0] of Object.entries(cols)){
+    put(ch+'.gain',x0+18,112,40,40); put(ch+'.thru',x0+6,162,64,20);
+    put(ch+'.fx1',x0+2,188,34,20); put(ch+'.fx2',x0+40,188,34,20);
+    put(ch+'.hi',x0+18,226,40,40); put(ch+'.mid',x0+18,284,40,40); put(ch+'.low',x0+18,342,40,40);
+    put(ch+'.filter_knob',x0+18,400,40,40); put(ch+'.filter_btn',x0+6,452,64,20); put(ch+'.cue_pfl',x0+6,478,64,22);
+    put(ch+'.linefader',x0+25,516,26,128);
+  }
+  const c=166; put('booth',c+19,112,40,40); put('tempo',c+17,226,44,44); put('cue_mix',c+19,342,40,40); put('cue_vol',c+19,400,40,40);
+  put('crossfader',70,664,270,28);
+  return P;
+}
+function palCss(name){
+  if(!name || name==='WHITE') return '#ffffff';
+  const b=(PALCSS[name]||[16,16,16]).map(v=>Math.min(255,Math.round(v*15.9)));
+  return `rgb(${b[0]},${b[1]},${b[2]})`;
+}
+
+async function loadLayout(){
+  const r=await fetch('/api/layout'); const d=await r.json();
+  LAY=d.layout; INPUTS=d.inputs;
+  PALCSS=d.palette_bytes||{};
+  for(const [pid,c] of Object.entries(LAY)) for(const i of c.inputs) IN2PHYS[i.id]=pid;
+}
+
+function buildFacade(){
+  const st=$('stage'); st.innerHTML='';
+  const zones=[[10,8,580,102,'FX'],[10,116,580,182,'Écran gauche'],[10,304,580,402,'Deck gauche'],
+               [600,8,410,698,'Mixer'],
+               [1010,8,580,102,'FX'],[1010,116,580,182,'Écran droit'],[1010,304,580,402,'Deck droit']];
+  for(const [x,y,w,h,t] of zones){
+    const z=document.createElement('div'); z.className='zone'; Object.assign(z.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'}); st.appendChild(z);
+    if(t==='FX') continue;
+    const l=document.createElement('div'); l.className='zl'; l.textContent=t; const top=(t==='FX'||t==='Mixer')?y+4:y+h-15;
+    Object.assign(l.style,{left:(x+w/2)+'px',top:top+'px'}); st.appendChild(l);
+  }
+  for(const [ch,x0] of Object.entries({C:6,A:86,B:248,D:328})){
+    const n=document.createElement('div'); n.className='chname'; n.textContent=ch; Object.assign(n.style,{left:(600+x0)+'px',top:'86px'}); st.appendChild(n);
+  }
+  const pos=Object.assign({},deckPos('left'),deckPos('right'),mixerPos());
+  for(const [pid,[x,y,w,h]] of Object.entries(pos)){
+    const c=LAY[pid]; if(!c) continue;
+    const el=document.createElement('div');
+    el.className='ctl '+c.part+(c.inputs.length?'':' nohid'); el.dataset.id=pid;
+    Object.assign(el.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+    let inner=`<span class="nm">${esc(c.name)}</span><span class="lb"></span>`;
+    if(c.part==='dial') inner='<span class="ind"></span>'+inner;
+    if(c.part==='fader'||c.part==='crossfader') inner='<span class="track"></span><span class="cap"></span>'+inner;
+    if(c.part==='touchstrip') inner='<span class="fill"></span>'+inner;
+    if(c.part==='display-screen') inner=`<img alt="" data-scr="${pid.startsWith('left')?0:1}">`;
+    el.innerHTML=inner;
+    if(c.inputs.length) el.onclick=()=>selectPhys(pid);
+    st.appendChild(el);
+  }
+  facadeBuilt=true; fitStage(); facadeLabels(); renderEditor();
+}
+function fitStage(){
+  const w=$('stagewrap').clientWidth||1200, k=w/1600;
+  $('stage').style.transform=`scale(${k})`; $('stagewrap').style.height=(712*k)+'px';
+}
+window.addEventListener('resize',()=>{ if(facadeBuilt) fitStage(); });
+
+function mapsFor(pid,layer){
+  const ids=new Set((LAY[pid]?.inputs||[]).map(i=>i.id));
+  return maps.filter(m=>m.src && ids.has(m.src) && (!layer || (m.layer||'normal')===layer || m.action==='shift'));
+}
+function facadeLabels(){
+  if(!facadeBuilt) return;
+  document.querySelectorAll('#stage .ctl').forEach(el=>{
+    const pid=el.dataset.id; if(!LAY[pid] || !LAY[pid].inputs.length) return;
+    let ms=mapsFor(pid,viewLayer);
+    const lb=el.querySelector('.lb'); if(!lb) return;
+    const labels=[...new Set(ms.map(m=>m.label||m.action))];
+    lb.textContent=labels.join(' · ');
+    el.classList.toggle('mapped',ms.length>0);
+    el.title=LAY[pid].long+(labels.length?' → '+labels.join(' · '):' (libre)');
+  });
+}
+function facadeLive(){
+  if(!facadeBuilt||!S) return;
+  const pressed=new Set((S.pressed||[]).map(i=>IN2PHYS[i]).filter(Boolean));
+  const lv=S.ledview||{};
+  document.querySelectorAll('#stage .ctl').forEach(el=>{
+    const pid=el.dataset.id, c=LAY[pid]; if(!c) return;
+    el.classList.toggle('pressed',pressed.has(pid));
+    el.classList.toggle('sel',pid===selPhys);
+    const L=lv[pid];
+    el.classList.remove('led-dim','led-on');
+    if(L && L[0]!=='bar' && L[0]!=='off'){ el.classList.add(L[0]==='on'?'led-on':'led-dim'); el.style.setProperty('--ledc',L[1]?palCss(L[1]):'#ffb347'); }
+    if(c.part==='touchstrip'){ const f=el.querySelector('.fill'); const v=L&&L[0]==='bar'?L[1]:0; f.style.width=(v*100)+'%'; }
+    const an=c.inputs.find(i=>i.kind==='analog'||i.kind==='strip');
+    if(an && S.values && S.values[an.id]!==undefined){
+      const v=S.values[an.id];
+      if(c.part==='fader'){ el.querySelector('.cap').style.top=((1-v)*100)+'%'; }
+      else if(c.part==='crossfader'){ el.querySelector('.cap').style.left=(v*100)+'%'; }
+      else if(c.part==='dial'){ const ind=el.querySelector('.ind'); if(ind) ind.style.transform=`rotate(${-135+v*270}deg)`; }
+    }
+  });
+  // sélection auto au contact du S8
+  const lt=S.last_touch;
+  if(autoSel && lt && lt[1]<0.6){
+    const pid=IN2PHYS[lt[0]];
+    const when=Date.now()/1000-lt[1];                    // instant du contact sur le S8
+    const editing=document.activeElement && $('editor').contains(document.activeElement);
+    if(pid && when>lastTouchSeen+0.05 && when>manualSelAt && !editing){
+      lastTouchSeen=when; if(pid!==selPhys) selectPhys(pid,true);
+    }
+  }
+}
+function refreshFacadeScreens(){
+  document.querySelectorAll('#stage img[data-scr]').forEach(img=>{ const s=img.dataset.scr; const src=$('scr'+s)?.src; if(src) img.src=src; });
+}
+let manualSelAt=0;
+function selectPhys(pid,auto){ if(!auto) manualSelAt=Date.now()/1000; selPhys=pid; renderEditor(); facadeLive(); }
+function setLayer(l){ viewLayer=l; document.querySelectorAll('#layerSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l)); facadeLabels(); renderEditor(); }
+
+function renderEditor(){
+  const ed=$('editor'); if(!ed) return;
+  if(!selPhys||!LAY[selPhys]){ ed.innerHTML='<div class="empty">Clique sur un contrôle du S8 ci-dessus (ou touche-le sur le S8) pour lui associer des commandes Eos et régler sa LED.</div>'; return; }
+  const c=LAY[selPhys];
+  const SEC={'LEFT DECK':'Deck gauche','RIGHT DECK':'Deck droit','LEFT FX':'FX gauche','RIGHT FX':'FX droit',
+    'LEFT DISPLAY':'Écran gauche','RIGHT DISPLAY':'Écran droit','MIXER CHANNEL':'Mixer voie','MIXER GLOBAL':'Mixer'};
+  let secFr=c.section; for(const [a,b] of Object.entries(SEC)) secFr=secFr.replace(a,b);
+  const longFr=(INPUTS[c.inputs[0]?.id]?.label||c.long).replace(/ \((appui|rotation|position)\)$/,'');
+  const ledTxt=!c.led?'pas de LED connue':{mono:'LED simple',rgb:'LED couleur',bar:'barre de LED (progression du cue ou valeur)',deck:'LED Deck (état Eos / SHIFT)'}[c.led.type];
+  let h=`<h3>${esc(c.name)} <span style="font-weight:400;color:var(--dim);font-size:13px">— ${esc(longFr)}</span></h3>
+    <div class="sub">${esc(secFr)} · ${ledTxt}</div>`;
+  for(const inp of c.inputs){
+    const list=maps.map((m,i)=>[m,i]).filter(([m])=>m.src===inp.id);
+    h+=`<div class="inblock"><h4>${ROLE[inp.kind]||inp.kind} <span style="text-transform:none;letter-spacing:0">(${esc(INPUTS[inp.id]?.label||inp.id)})</span>
+        <button class="small" onclick="addFor('${inp.id}')">+ Ajouter une action</button></h4>`;
+    if(!list.length) h+='<div class="empty">Aucune action.</div>';
+    for(const [m,i] of list) h+=cardHtml(m,i,c,inp);
+    h+='</div>';
+  }
+  ed.innerHTML=h;
+}
+function cardHtml(m,i,c,inp){
+  const list=m.action==='key'?'keys':(m.action==='wheel'||m.action==='param')?'params':'';
+  let opts='';
+  if(m.action==='wheel') opts=`<label title="Crans par pas (négatif = inversé)">Sensibilité</label><input type="number" step="any" value="${m.scale}" onchange="updE(${i},'scale',+this.value)">`;
+  else if(['fader','sub','param','osc'].includes(m.action)) opts=`<label>Min / max</label><div class="opt"><input type="number" step="any" value="${m.min}" onchange="updE(${i},'min',+this.value)"><input type="number" step="any" value="${m.max}" onchange="updE(${i},'max',+this.value)"></div>`;
+  else opts='<label>&nbsp;</label><div></div>';
+  let led='';
+  const isKey=['button','pad'].includes(inp.kind);
+  if(c.led && ['mono','rgb'].includes(c.led.type) && isKey){
+    const cur=m.led_mode||(m.led===false?'off':(m.action==='key'&&m.target==='go_0'?'go':(m.action==='shift'?'shift':'press')));
+    led=`<div class="ledline">LED : <select onchange="updE(${i},'led_mode',this.value)">${Object.entries(S.led_modes||{}).map(([k,v])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
+    if(c.led.type==='rgb') led+=` Couleur : <select onchange="updE(${i},'color',this.value)">${S.palette.map(p=>`<option ${p===m.color?'selected':''}>${p}</option>`).join('')}</select>
+      <span style="display:inline-block;width:16px;height:16px;border-radius:3px;background:${palCss(m.color)}"></span>`;
+    led+='</div>';
+  } else if(!c.led && isKey){
+    led=`<div class="ledline">LED inconnue — adresse trouvée avec la sonde : <input style="width:80px" placeholder="80:33" value="${esc(m.led_addr||'')}" onchange="updE(${i},'led_addr',this.value.trim())"></div>`;
+  }
+  return `<div class="mcard ${m.layer==='shift'?'shiftrow':''}">
+    <div><label>Nom (écran)</label><input value="${esc(m.label)}" onchange="updE(${i},'label',this.value)"></div>
+    <div><label>Couche</label><select onchange="updE(${i},'layer',this.value,true)" ${m.action==='shift'?'disabled':''}>
+      <option value="normal" ${m.layer!=='shift'?'selected':''}>Normal</option><option value="shift" ${m.layer==='shift'?'selected':''}>Shift</option></select></div>
+    <div><label>Action</label><select onchange="updE(${i},'action',this.value,true)">${Object.entries(S.actions).map(([k,v])=>`<option value="${k}" ${k===m.action?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
+    <div><label>Cible</label><input value="${esc(m.target)}" ${list?`list="${list}"`:''} placeholder="${HINT[m.action]||''}" ${m.action==='shift'?'disabled':''} onchange="updE(${i},'target',this.value)"></div>
+    <div>${opts}</div>
+    <div class="acts"><button class="small" title="Tester" onclick="post('/api/test',{id:'${m.id}'})">▶</button>
+      <button class="small" title="Copier sur l'autre couche" onclick="dup(${i});renderEditor();facadeLabels()">⧉</button>
+      <button class="small" title="Supprimer" onclick="del(${i});renderEditor();facadeLabels()">✕</button></div>
+    ${led}</div>`;
+}
+function updE(i,k,v,re){ maps[i][k]=v; if(k==='led_mode') maps[i].led=(v!=='off'); save(); facadeLabels(); if(re) renderEditor(); render(); }
+function addFor(inputId){
+  const inp=INPUTS[inputId]||{}; const kind=inp.kind;
+  const action=['analog','strip'].includes(kind)?'fader':(kind==='encoder'?'wheel':'key');
+  const name=LAY[selPhys]?.name||'Nouveau';
+  maps.push({id:newId(),label:name.charAt(0)+name.slice(1).toLowerCase(),src:inputId,layer:viewLayer,action,target:'',
+    scale:kind==='analog'?100:1,min:0,max:1,led:true,led_mode:'press',color:'WHITE',led_addr:''});
+  save(); renderEditor(); facadeLabels(); render();
+}
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  $('facadeSec').style.display=t==='facade'?'':'none'; $('listSec').style.display=t==='list'?'':'none';
+  if(t==='facade') fitStage();
+}
+
+(async()=>{ await load(true); await loadLayout(); buildFacade();
+  setInterval(()=>load(false).catch(()=>{}),250); setInterval(refreshScreens,400); })();
+</script>
+</body>
+</html>

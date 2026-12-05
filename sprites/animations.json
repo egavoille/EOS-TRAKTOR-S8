@@ -1,0 +1,20 @@
+{
+ "walk": {
+  "prefix": "marche_",
+  "ref_height": 458
+ },
+ "pauses": [
+  {
+   "name": "casquette",
+   "prefix": "pause_casquette_",
+   "fps": 6,
+   "hold": 0.6
+  },
+  {
+   "name": "biere",
+   "prefix": "pause_biere_",
+   "fps": 5,
+   "hold": 1.2
+  }
+ ]
+}

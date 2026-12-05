@@ -1,0 +1,2082 @@
+{
+ "_source": "Dérivé de kontrol-s8-protocol (gusgustavodj), CC BY 4.0 — https://github.com/gusgustavodj/kontrol-s8-protocol",
+ "vid": 6092,
+ "pid": 4976,
+ "hid_interface": 5,
+ "display_interface": 6,
+ "display_ep": 4,
+ "led_report_len": {
+  "128": 119,
+  "129": 119,
+  "130": 74
+ },
+ "f8_init": [
+  248,
+  224,
+  1,
+  16,
+  1,
+  5,
+  96,
+  0,
+  100,
+  50,
+  0
+ ],
+ "controls": [
+  {
+   "id": "BtnBackButtonLeft",
+   "label": "Back gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnBackButtonRight",
+   "label": "Back droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnBrowseKnobLeft",
+   "label": "Browse (appui) gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnBrowseKnobRight",
+   "label": "Browse (appui) droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnCaptureButtonLeft",
+   "label": "Capture gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnCaptureButtonRight",
+   "label": "Capture droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnCueButtonLeft",
+   "label": "Cue gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnCueButtonRight",
+   "label": "Cue droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnEditButtonLeft",
+   "label": "Edit gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnEditButtonRight",
+   "label": "Edit droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnFluxButtonLeft",
+   "label": "Flux gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnFluxButtonRight",
+   "label": "Flux droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnFx1ButtonLeft",
+   "label": "FX 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnFx1ButtonRight",
+   "label": "FX 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnFx2ButtonLeft",
+   "label": "FX 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnFx2ButtonRight",
+   "label": "FX 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnFx3ButtonLeft",
+   "label": "FX 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnFx3ButtonRight",
+   "label": "FX 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnFx4ButtonLeft",
+   "label": "FX 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnFx4ButtonRight",
+   "label": "FX 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnFxassLAMixer",
+   "label": "FX assign L A",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 22,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnFxassLBMixer",
+   "label": "FX assign L B",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 25,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnFxassLCMixer",
+   "label": "FX assign L C",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 22,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnFxassLDMixer",
+   "label": "FX assign L D",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 25,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnFxassRAMixer",
+   "label": "FX assign R A",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 22,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnFxassRBMixer",
+   "label": "FX assign R B",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 25,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnFxassRCMixer",
+   "label": "FX assign R C",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 22,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnFxassRDMixer",
+   "label": "FX assign R D",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 25,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnHotcueButtonLeft",
+   "label": "Hotcue gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnHotcueButtonRight",
+   "label": "Hotcue droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnLoopButtonLeft",
+   "label": "Loop gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnLoopButtonRight",
+   "label": "Loop droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnLoopKnobLeft",
+   "label": "Encodeur Loop (appui) gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 7,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnLoopKnobRight",
+   "label": "Encodeur Loop (appui) droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 15,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnOnButton1Left",
+   "label": "On 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnOnButton1Right",
+   "label": "On 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnOnButton2Left",
+   "label": "On 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnOnButton2Right",
+   "label": "On 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnOnButton3Left",
+   "label": "On 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnOnButton3Right",
+   "label": "On 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnOnButton4Left",
+   "label": "On 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnOnButton4Right",
+   "label": "On 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnPad1Left",
+   "label": "Pad 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 8
+  },
+  {
+   "id": "BtnPad1Right",
+   "label": "Pad 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 8
+  },
+  {
+   "id": "BtnPad2Left",
+   "label": "Pad 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 1
+  },
+  {
+   "id": "BtnPad2Right",
+   "label": "Pad 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 1
+  },
+  {
+   "id": "BtnPad3Left",
+   "label": "Pad 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 7,
+   "kind": "pad",
+   "mask": 1
+  },
+  {
+   "id": "BtnPad3Right",
+   "label": "Pad 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 15,
+   "kind": "pad",
+   "mask": 1
+  },
+  {
+   "id": "BtnPad4Left",
+   "label": "Pad 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 7,
+   "kind": "pad",
+   "mask": 2
+  },
+  {
+   "id": "BtnPad4Right",
+   "label": "Pad 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 15,
+   "kind": "pad",
+   "mask": 2
+  },
+  {
+   "id": "BtnPad5Left",
+   "label": "Pad 5 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 32
+  },
+  {
+   "id": "BtnPad5Right",
+   "label": "Pad 5 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 32
+  },
+  {
+   "id": "BtnPad6Left",
+   "label": "Pad 6 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 64
+  },
+  {
+   "id": "BtnPad6Right",
+   "label": "Pad 6 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 64
+  },
+  {
+   "id": "BtnPad7Left",
+   "label": "Pad 7 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 128
+  },
+  {
+   "id": "BtnPad7Right",
+   "label": "Pad 7 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 128
+  },
+  {
+   "id": "BtnPad8Left",
+   "label": "Pad 8 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "pad",
+   "mask": 2
+  },
+  {
+   "id": "BtnPad8Right",
+   "label": "Pad 8 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "pad",
+   "mask": 2
+  },
+  {
+   "id": "BtnPflAMixer",
+   "label": "Cue casque A",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 20,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnPflBMixer",
+   "label": "Cue casque B",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 23,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "BtnPflCMixer",
+   "label": "Cue casque C",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 20,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnPflDMixer",
+   "label": "Cue casque D",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 23,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnPlayButtonLeft",
+   "label": "Play gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnPlayButtonRight",
+   "label": "Play droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "BtnQuantizeMixer",
+   "label": "Quantize",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 25,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnRemixButtonLeft",
+   "label": "Remix gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnRemixButtonRight",
+   "label": "Remix droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnSelectButtonLeft",
+   "label": "Select gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnSelectButtonRight",
+   "label": "Select droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnShiftButtonLeft",
+   "label": "SHIFT gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnShiftButtonRight",
+   "label": "SHIFT droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnSliceButtonLeft",
+   "label": "Slice/Freeze gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnSliceButtonRight",
+   "label": "Slice/Freeze droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnSnapMixer",
+   "label": "Snap",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 22,
+   "kind": "button",
+   "mask": 128
+  },
+  {
+   "id": "BtnSyncButtonLeft",
+   "label": "Sync gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 9,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnSyncButtonRight",
+   "label": "Sync droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 17,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnTempoMixer",
+   "label": "Tempo",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 23,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "BtnTouchstripLeft",
+   "label": "Touchstrip gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 29,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "BtnTouchstripRight",
+   "label": "Touchstrip droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 35,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "CapBrowseKnobLeft",
+   "label": "Toucher Browse gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 32
+  },
+  {
+   "id": "CapBrowseKnobRight",
+   "label": "Toucher Browse droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 32
+  },
+  {
+   "id": "CapFader1Left",
+   "label": "Toucher Fader 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "CapFader1Right",
+   "label": "Toucher Fader 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "CapFader2Left",
+   "label": "Toucher Fader 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 2
+  },
+  {
+   "id": "CapFader2Right",
+   "label": "Toucher Fader 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 2
+  },
+  {
+   "id": "CapFader3Left",
+   "label": "Toucher Fader 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 4
+  },
+  {
+   "id": "CapFader3Right",
+   "label": "Toucher Fader 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 4
+  },
+  {
+   "id": "CapFader4Left",
+   "label": "Toucher Fader 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 8
+  },
+  {
+   "id": "CapFader4Right",
+   "label": "Toucher Fader 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 8
+  },
+  {
+   "id": "CapFx1KnobLeft",
+   "label": "Toucher Knob FX 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 64
+  },
+  {
+   "id": "CapFx1KnobRight",
+   "label": "Toucher Knob FX 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 64
+  },
+  {
+   "id": "CapFx2KnobLeft",
+   "label": "Toucher Knob FX 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 128
+  },
+  {
+   "id": "CapFx2KnobRight",
+   "label": "Toucher Knob FX 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 128
+  },
+  {
+   "id": "CapFx3KnobLeft",
+   "label": "Toucher Knob FX 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 16
+  },
+  {
+   "id": "CapFx3KnobRight",
+   "label": "Toucher Knob FX 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 16
+  },
+  {
+   "id": "CapFx4KnobLeft",
+   "label": "Toucher Knob FX 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 11,
+   "kind": "touch",
+   "mask": 32
+  },
+  {
+   "id": "CapFx4KnobRight",
+   "label": "Toucher Knob FX 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 19,
+   "kind": "touch",
+   "mask": 32
+  },
+  {
+   "id": "CapKnob1Left",
+   "label": "Toucher Knob 1 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 2
+  },
+  {
+   "id": "CapKnob1Right",
+   "label": "Toucher Knob 1 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 2
+  },
+  {
+   "id": "CapKnob2Left",
+   "label": "Toucher Knob 2 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 4
+  },
+  {
+   "id": "CapKnob2Right",
+   "label": "Toucher Knob 2 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 4
+  },
+  {
+   "id": "CapKnob3Left",
+   "label": "Toucher Knob 3 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 8
+  },
+  {
+   "id": "CapKnob3Right",
+   "label": "Toucher Knob 3 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 8
+  },
+  {
+   "id": "CapKnob4Left",
+   "label": "Toucher Knob 4 gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 16
+  },
+  {
+   "id": "CapKnob4Right",
+   "label": "Toucher Knob 4 droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 16
+  },
+  {
+   "id": "CapLoopKnobLeft",
+   "label": "Toucher Encodeur Loop gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 10,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "CapLoopKnobRight",
+   "label": "Toucher Encodeur Loop droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 18,
+   "kind": "touch",
+   "mask": 1
+  },
+  {
+   "id": "EncBrowseKnobLeft",
+   "label": "Browse gauche (rotation)",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 1,
+   "kind": "encoder",
+   "mask": 240,
+   "shift": 4,
+   "mod": 16,
+   "sign": -1
+  },
+  {
+   "id": "EncBrowseKnobRight",
+   "label": "Browse droite (rotation)",
+   "group": "Droite",
+   "report": 1,
+   "offset": 2,
+   "kind": "encoder",
+   "mask": 240,
+   "shift": 4,
+   "mod": 16,
+   "sign": -1
+  },
+  {
+   "id": "EncLoopKnobLeft",
+   "label": "Encodeur Loop gauche (rotation)",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 1,
+   "kind": "encoder",
+   "mask": 15,
+   "shift": 0,
+   "mod": 16,
+   "sign": 1
+  },
+  {
+   "id": "EncLoopKnobRight",
+   "label": "Encodeur Loop droite (rotation)",
+   "group": "Droite",
+   "report": 1,
+   "offset": 2,
+   "kind": "encoder",
+   "mask": 15,
+   "shift": 0,
+   "mod": 16,
+   "sign": 1
+  },
+  {
+   "id": "EncTempoMixer",
+   "label": "Tempo (encodeur)",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 3,
+   "kind": "encoder",
+   "mask": 255,
+   "shift": 0,
+   "mod": 256,
+   "sign": 1
+  },
+  {
+   "id": "EndKnob1Left",
+   "label": "Knob 1 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 1,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob1Right",
+   "label": "Knob 1 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 9,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob2Left",
+   "label": "Knob 2 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 3,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob2Right",
+   "label": "Knob 2 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 11,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob3Left",
+   "label": "Knob 3 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 5,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob3Right",
+   "label": "Knob 3 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 13,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob4Left",
+   "label": "Knob 4 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 7,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "EndKnob4Right",
+   "label": "Knob 4 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 15,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader1Left",
+   "label": "Fader 1 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 17,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader1Right",
+   "label": "Fader 1 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 25,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader2Left",
+   "label": "Fader 2 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 19,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader2Right",
+   "label": "Fader 2 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 27,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader3Left",
+   "label": "Fader 3 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 21,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader3Right",
+   "label": "Fader 3 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 29,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader4Left",
+   "label": "Fader 4 gauche (sous écran)",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 23,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadFader4Right",
+   "label": "Fader 4 droite (sous écran)",
+   "group": "Droite",
+   "report": 2,
+   "offset": 31,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadLinefaderAMixer",
+   "label": "Line fader A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 33,
+   "kind": "analog",
+   "note": "largeur 2 déduite (octet haut observé seul)",
+   "width": 2
+  },
+  {
+   "id": "FadLinefaderBMixer",
+   "label": "Line fader B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 35,
+   "kind": "analog",
+   "note": "largeur 2 déduite (octet haut observé seul)",
+   "width": 2
+  },
+  {
+   "id": "FadLinefaderCMixer",
+   "label": "Line fader C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 37,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "FadLinefaderDMixer",
+   "label": "Line fader D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 39,
+   "kind": "analog",
+   "note": "largeur 2 déduite (octet haut observé seul)",
+   "width": 2
+  },
+  {
+   "id": "KnbFilterAMixer",
+   "label": "Filtre A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 77,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFilterBMixer",
+   "label": "Filtre B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 87,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFilterCMixer",
+   "label": "Filtre C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 97,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFilterDMixer",
+   "label": "Filtre D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 107,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx1KnobLeft",
+   "label": "Knob FX 1 gauche",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 43,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx1KnobRight",
+   "label": "Knob FX 1 droite",
+   "group": "Droite",
+   "report": 2,
+   "offset": 51,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx2KnobLeft",
+   "label": "Knob FX 2 gauche",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 45,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx2KnobRight",
+   "label": "Knob FX 2 droite",
+   "group": "Droite",
+   "report": 2,
+   "offset": 53,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx3KnobLeft",
+   "label": "Knob FX 3 gauche",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 47,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx3KnobRight",
+   "label": "Knob FX 3 droite",
+   "group": "Droite",
+   "report": 2,
+   "offset": 55,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx4KnobLeft",
+   "label": "Knob FX 4 gauche",
+   "group": "Gauche",
+   "report": 2,
+   "offset": 49,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbFx4KnobRight",
+   "label": "Knob FX 4 droite",
+   "group": "Droite",
+   "report": 2,
+   "offset": 57,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbGainAMixer",
+   "label": "Gain A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 69,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbGainBMixer",
+   "label": "Gain B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 79,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbGainCMixer",
+   "label": "Gain C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 89,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbGainDMixer",
+   "label": "Gain D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 99,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbHiAMixer",
+   "label": "EQ Hi A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 71,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbHiBMixer",
+   "label": "EQ Hi B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 81,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbHiCMixer",
+   "label": "EQ Hi C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 91,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbHiDMixer",
+   "label": "EQ Hi D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 101,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbLowAMixer",
+   "label": "EQ Low A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 75,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbLowBMixer",
+   "label": "EQ Low B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 85,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbLowCMixer",
+   "label": "EQ Low C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 95,
+   "kind": "analog",
+   "note": "largeur 2 déduite (octet haut observé seul)",
+   "width": 2
+  },
+  {
+   "id": "KnbLowDMixer",
+   "label": "EQ Low D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 105,
+   "kind": "analog",
+   "note": "largeur 2 déduite (octet haut observé seul)",
+   "width": 2
+  },
+  {
+   "id": "KnbMidAMixer",
+   "label": "EQ Mid A",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 73,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbMidBMixer",
+   "label": "EQ Mid B",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 83,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbMidCMixer",
+   "label": "EQ Mid C",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 93,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "KnbMidDMixer",
+   "label": "EQ Mid D",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 103,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "PHYSICAL_DECK_BUTTON_LEFT",
+   "label": "Deck gauche",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 8,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "PHYSICAL_DECK_BUTTON_RIGHT",
+   "label": "Deck droite",
+   "group": "Droite",
+   "report": 1,
+   "offset": 16,
+   "kind": "button",
+   "mask": 4
+  },
+  {
+   "id": "XfdCrossfaderMixer",
+   "label": "Crossfader",
+   "group": "Mixer",
+   "report": 2,
+   "offset": 41,
+   "kind": "analog",
+   "width": 2
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_01",
+   "label": "Bouton écran gauche 1",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_02",
+   "label": "Bouton écran gauche 2",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_03",
+   "label": "Bouton écran gauche 3",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 4,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_04",
+   "label": "Bouton écran gauche 4",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 6,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_05",
+   "label": "Bouton écran gauche 5",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_06",
+   "label": "Bouton écran gauche 6",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_07",
+   "label": "Bouton écran gauche 7",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "DISPLAY_LEFT_BTN_08",
+   "label": "Bouton écran gauche 8",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 5,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_01",
+   "label": "Bouton écran droite 1",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_02",
+   "label": "Bouton écran droite 2",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_03",
+   "label": "Bouton écran droite 3",
+   "group": "Droite",
+   "report": 1,
+   "offset": 12,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_04",
+   "label": "Bouton écran droite 4",
+   "group": "Droite",
+   "report": 1,
+   "offset": 14,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_05",
+   "label": "Bouton écran droite 5",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_06",
+   "label": "Bouton écran droite 6",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_07",
+   "label": "Bouton écran droite 7",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 32
+  },
+  {
+   "id": "DISPLAY_RIGHT_BTN_08",
+   "label": "Bouton écran droite 8",
+   "group": "Droite",
+   "report": 1,
+   "offset": 13,
+   "kind": "button",
+   "mask": 64
+  },
+  {
+   "id": "BtnMixerFilterAMixer",
+   "label": "Bouton Filter A",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 20,
+   "kind": "button",
+   "mask": 2
+  },
+  {
+   "id": "BtnMixerFilterBMixer",
+   "label": "Bouton Filter B",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 23,
+   "kind": "button",
+   "mask": 8
+  },
+  {
+   "id": "BtnMixerFilterCMixer",
+   "label": "Bouton Filter C",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 20,
+   "kind": "button",
+   "mask": 1
+  },
+  {
+   "id": "BtnMixerFilterDMixer",
+   "label": "Bouton Filter D",
+   "group": "Mixer",
+   "report": 1,
+   "offset": 23,
+   "kind": "button",
+   "mask": 16
+  },
+  {
+   "id": "TstTouchstripLeft",
+   "label": "Touchstrip gauche (position)",
+   "group": "Gauche",
+   "report": 1,
+   "offset": 28,
+   "kind": "strip",
+   "min": 2,
+   "max": 255
+  },
+  {
+   "id": "TstTouchstripRight",
+   "label": "Touchstrip droite (position)",
+   "group": "Droite",
+   "report": 1,
+   "offset": 34,
+   "kind": "strip",
+   "min": 2,
+   "max": 255
+  }
+ ],
+ "leds": {
+  "BtnPlayButtonLeft": {
+   "report": 128,
+   "offset": 60,
+   "type": "mono"
+  },
+  "BtnCueButtonLeft": {
+   "report": 128,
+   "offset": 59,
+   "type": "mono"
+  },
+  "BtnSyncButtonLeft": {
+   "report": 128,
+   "offset": 58,
+   "type": "mono"
+  },
+  "BtnFluxButtonLeft": {
+   "report": 128,
+   "offset": 53,
+   "type": "mono"
+  },
+  "BtnLoopButtonLeft": {
+   "report": 128,
+   "offset": 48,
+   "type": "mono"
+  },
+  "BtnSliceButtonLeft": {
+   "report": 128,
+   "offset": 50,
+   "type": "mono"
+  },
+  "BtnRemixButtonLeft": {
+   "report": 128,
+   "offset": 52,
+   "type": "mono"
+  },
+  "BtnOnButton1Left": {
+   "report": 128,
+   "offset": 41,
+   "type": "mono"
+  },
+  "BtnOnButton2Left": {
+   "report": 128,
+   "offset": 42,
+   "type": "mono"
+  },
+  "BtnOnButton3Left": {
+   "report": 128,
+   "offset": 43,
+   "type": "mono"
+  },
+  "BtnOnButton4Left": {
+   "report": 128,
+   "offset": 44,
+   "type": "mono"
+  },
+  "BtnFx1ButtonLeft": {
+   "report": 128,
+   "offset": 26,
+   "type": "mono"
+  },
+  "BtnFx2ButtonLeft": {
+   "report": 128,
+   "offset": 27,
+   "type": "mono"
+  },
+  "BtnFx3ButtonLeft": {
+   "report": 128,
+   "offset": 28,
+   "type": "mono"
+  },
+  "BtnFx4ButtonLeft": {
+   "report": 128,
+   "offset": 29,
+   "type": "mono"
+  },
+  "BtnPad1Left": {
+   "report": 128,
+   "offset": 1,
+   "type": "rgb"
+  },
+  "BtnPad2Left": {
+   "report": 128,
+   "offset": 4,
+   "type": "rgb"
+  },
+  "BtnPad3Left": {
+   "report": 128,
+   "offset": 7,
+   "type": "rgb"
+  },
+  "BtnPad4Left": {
+   "report": 128,
+   "offset": 10,
+   "type": "rgb"
+  },
+  "BtnPad5Left": {
+   "report": 128,
+   "offset": 13,
+   "type": "rgb"
+  },
+  "BtnPad6Left": {
+   "report": 128,
+   "offset": 16,
+   "type": "rgb"
+  },
+  "BtnPad7Left": {
+   "report": 128,
+   "offset": 19,
+   "type": "rgb"
+  },
+  "BtnPad8Left": {
+   "report": 128,
+   "offset": 22,
+   "type": "rgb"
+  },
+  "BtnPlayButtonRight": {
+   "report": 129,
+   "offset": 60,
+   "type": "mono"
+  },
+  "BtnCueButtonRight": {
+   "report": 129,
+   "offset": 59,
+   "type": "mono"
+  },
+  "BtnSyncButtonRight": {
+   "report": 129,
+   "offset": 58,
+   "type": "mono"
+  },
+  "BtnFluxButtonRight": {
+   "report": 129,
+   "offset": 53,
+   "type": "mono"
+  },
+  "BtnLoopButtonRight": {
+   "report": 129,
+   "offset": 48,
+   "type": "mono"
+  },
+  "BtnSliceButtonRight": {
+   "report": 129,
+   "offset": 50,
+   "type": "mono"
+  },
+  "BtnRemixButtonRight": {
+   "report": 129,
+   "offset": 52,
+   "type": "mono"
+  },
+  "BtnOnButton1Right": {
+   "report": 129,
+   "offset": 41,
+   "type": "mono"
+  },
+  "BtnOnButton2Right": {
+   "report": 129,
+   "offset": 42,
+   "type": "mono"
+  },
+  "BtnOnButton3Right": {
+   "report": 129,
+   "offset": 43,
+   "type": "mono"
+  },
+  "BtnOnButton4Right": {
+   "report": 129,
+   "offset": 44,
+   "type": "mono"
+  },
+  "BtnFx1ButtonRight": {
+   "report": 129,
+   "offset": 26,
+   "type": "mono"
+  },
+  "BtnFx2ButtonRight": {
+   "report": 129,
+   "offset": 27,
+   "type": "mono"
+  },
+  "BtnFx3ButtonRight": {
+   "report": 129,
+   "offset": 28,
+   "type": "mono"
+  },
+  "BtnFx4ButtonRight": {
+   "report": 129,
+   "offset": 29,
+   "type": "mono"
+  },
+  "BtnPad1Right": {
+   "report": 129,
+   "offset": 1,
+   "type": "rgb"
+  },
+  "BtnPad2Right": {
+   "report": 129,
+   "offset": 4,
+   "type": "rgb"
+  },
+  "BtnPad3Right": {
+   "report": 129,
+   "offset": 7,
+   "type": "rgb"
+  },
+  "BtnPad4Right": {
+   "report": 129,
+   "offset": 10,
+   "type": "rgb"
+  },
+  "BtnPad5Right": {
+   "report": 129,
+   "offset": 13,
+   "type": "rgb"
+  },
+  "BtnPad6Right": {
+   "report": 129,
+   "offset": 16,
+   "type": "rgb"
+  },
+  "BtnPad7Right": {
+   "report": 129,
+   "offset": 19,
+   "type": "rgb"
+  },
+  "BtnPad8Right": {
+   "report": 129,
+   "offset": 22,
+   "type": "rgb"
+  },
+  "BtnFxassLAMixer": {
+   "report": 130,
+   "offset": 47,
+   "type": "mono"
+  },
+  "BtnFxassRAMixer": {
+   "report": 130,
+   "offset": 48,
+   "type": "mono"
+  },
+  "BtnSnapMixer": {
+   "report": 130,
+   "offset": 49,
+   "type": "mono"
+  },
+  "BtnQuantizeMixer": {
+   "report": 130,
+   "offset": 50,
+   "type": "mono"
+  },
+  "BtnFxassLBMixer": {
+   "report": 130,
+   "offset": 51,
+   "type": "mono"
+  },
+  "BtnFxassRBMixer": {
+   "report": 130,
+   "offset": 52,
+   "type": "mono"
+  }
+ },
+ "extra_leds": {
+  "DECK_WHITE_LEFT": [
+   128,
+   54
+  ],
+  "DECK_BLUE_LEFT": [
+   128,
+   55
+  ],
+  "DECK_WHITE_RIGHT": [
+   129,
+   54
+  ],
+  "DECK_BLUE_RIGHT": [
+   129,
+   55
+  ]
+ },
+ "pad_palette": {
+  "RED": [
+   16,
+   0,
+   0
+  ],
+  "ORANGE": [
+   16,
+   2,
+   0
+  ],
+  "LIGHT ORANGE": [
+   16,
+   4,
+   0
+  ],
+  "WARM YELLOW": [
+   16,
+   8,
+   0
+  ],
+  "YELLOW": [
+   15,
+   14,
+   0
+  ],
+  "LIME": [
+   8,
+   16,
+   0
+  ],
+  "GREEN": [
+   0,
+   16,
+   0
+  ],
+  "MINT": [
+   0,
+   16,
+   8
+  ],
+  "CYAN": [
+   0,
+   16,
+   14
+  ],
+  "TURQUOISE": [
+   0,
+   8,
+   16
+  ],
+  "BLUE": [
+   0,
+   0,
+   16
+  ],
+  "PLUM": [
+   2,
+   0,
+   16
+  ],
+  "VIOLET": [
+   4,
+   0,
+   16
+  ],
+  "PURPLE": [
+   10,
+   0,
+   10
+  ],
+  "MAGENTA": [
+   16,
+   0,
+   5
+  ],
+  "FUCHSIA": [
+   16,
+   0,
+   2
+  ],
+  "WHITE": [
+   14,
+   16,
+   5
+  ]
+ }
+}

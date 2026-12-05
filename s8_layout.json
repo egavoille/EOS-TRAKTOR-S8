@@ -1,0 +1,2928 @@
+{
+ "_source": "Atlas kontrol-s8-protocol (gusgustavodj), CC BY 4.0",
+ "controls": {
+  "left.back": {
+   "name": "BACK",
+   "long": "Back",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnBackButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 38,
+    "out": "HID_OUT_80_37"
+   }
+  },
+  "left.capture": {
+   "name": "CAPTURE",
+   "long": "Capture",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnCaptureButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 39,
+    "out": "HID_OUT_80_38"
+   }
+  },
+  "left.cue": {
+   "name": "CUE",
+   "long": "Cue",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnCueButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 59,
+    "out": "CUE_LEFT"
+   }
+  },
+  "left.deck_switch": {
+   "name": "DECK",
+   "long": "Deck switch",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "PHYSICAL_DECK_BUTTON_LEFT",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "deck",
+    "white": [
+     128,
+     54
+    ],
+    "blue": [
+     128,
+     55
+    ]
+   }
+  },
+  "left.edit": {
+   "name": "EDIT",
+   "long": "Edit",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnEditButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 40,
+    "out": "HID_OUT_80_39"
+   }
+  },
+  "left.flux": {
+   "name": "FLUX",
+   "long": "Flux",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnFluxButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 53,
+    "out": "FLUX_LEFT"
+   }
+  },
+  "left.freeze": {
+   "name": "FREEZE",
+   "long": "Freeze",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnSliceButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 50,
+    "out": "FREEZE_LEFT"
+   }
+  },
+  "left.hotcue": {
+   "name": "HOTCUE",
+   "long": "Hotcue",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnHotcueButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 46,
+    "out": "HID_OUT_80_45"
+   }
+  },
+  "left.loop": {
+   "name": "LOOP",
+   "long": "Loop",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnLoopButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 48,
+    "out": "LOOP_BUTTON_LEFT"
+   }
+  },
+  "left.deck_on_1": {
+   "name": "ON 1",
+   "long": "ON button 1",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnOnButton1Left",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_on_2": {
+   "name": "ON 2",
+   "long": "ON button 2",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnOnButton2Left",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_on_3": {
+   "name": "ON 3",
+   "long": "ON button 3",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnOnButton3Left",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_on_4": {
+   "name": "ON 4",
+   "long": "ON button 4",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnOnButton4Left",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.play": {
+   "name": "PLAY",
+   "long": "Play",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPlayButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 60,
+    "out": "PLAY_LEFT"
+   }
+  },
+  "left.remix": {
+   "name": "REMIX",
+   "long": "Remix",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnRemixButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 52,
+    "out": "REMIX_LEFT"
+   }
+  },
+  "left.shift": {
+   "name": "SHIFT",
+   "long": "Shift",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnShiftButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 56,
+    "out": "HID_OUT_80_55"
+   }
+  },
+  "left.sync": {
+   "name": "SYNC",
+   "long": "Sync",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnSyncButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 58,
+    "out": "SYNC_LEFT"
+   }
+  },
+  "left.pad_1": {
+   "name": "PAD 1",
+   "long": "Pad 1",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad1Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 1,
+    "out": "HOTCUE_1_LEFT"
+   }
+  },
+  "left.pad_2": {
+   "name": "PAD 2",
+   "long": "Pad 2",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad2Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 4,
+    "out": "HOTCUE_2_LEFT"
+   }
+  },
+  "left.pad_3": {
+   "name": "PAD 3",
+   "long": "Pad 3",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad3Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 7,
+    "out": "HOTCUE_3_LEFT"
+   }
+  },
+  "left.pad_4": {
+   "name": "PAD 4",
+   "long": "Pad 4",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad4Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 10,
+    "out": "HOTCUE_4_LEFT"
+   }
+  },
+  "left.pad_5": {
+   "name": "PAD 5",
+   "long": "Pad 5",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad5Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 13,
+    "out": "HOTCUE_5_LEFT"
+   }
+  },
+  "left.pad_6": {
+   "name": "PAD 6",
+   "long": "Pad 6",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad6Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 16,
+    "out": "HOTCUE_6_LEFT"
+   }
+  },
+  "left.pad_7": {
+   "name": "PAD 7",
+   "long": "Pad 7",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad7Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 19,
+    "out": "HOTCUE_7_LEFT"
+   }
+  },
+  "left.pad_8": {
+   "name": "PAD 8",
+   "long": "Pad 8",
+   "part": "pad",
+   "category": "pad",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "BtnPad8Left",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 128,
+    "offset": 22,
+    "out": "HOTCUE_8_LEFT"
+   }
+  },
+  "left.browse": {
+   "name": "BROWSE",
+   "long": "Browse encoder",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EncBrowseKnobLeft",
+     "kind": "encoder",
+     "role": "Rotation"
+    },
+    {
+     "id": "BtnBrowseKnobLeft",
+     "kind": "button",
+     "role": "Appui"
+    },
+    {
+     "id": "CapBrowseKnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.loop_encoder": {
+   "name": "LOOP",
+   "long": "Loop encoder",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EncLoopKnobLeft",
+     "kind": "encoder",
+     "role": "Rotation"
+    },
+    {
+     "id": "BtnLoopKnobLeft",
+     "kind": "button",
+     "role": "Appui"
+    },
+    {
+     "id": "CapLoopKnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 65,
+    "out": "LOOP_RING_LEFT"
+   }
+  },
+  "left.deck_knob_1": {
+   "name": "KNOB 1",
+   "long": "Performance knob 1",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EndKnob1Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob1Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_knob_2": {
+   "name": "KNOB 2",
+   "long": "Performance knob 2",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EndKnob2Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob2Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_knob_3": {
+   "name": "KNOB 3",
+   "long": "Performance knob 3",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EndKnob3Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob3Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.deck_knob_4": {
+   "name": "KNOB 4",
+   "long": "Performance knob 4",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "EndKnob4Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob4Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.slot_fader_1": {
+   "name": "FADER 1",
+   "long": "Slot fader 1",
+   "part": "fader",
+   "category": "fader",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "FadFader1Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader1Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.slot_fader_2": {
+   "name": "FADER 2",
+   "long": "Slot fader 2",
+   "part": "fader",
+   "category": "fader",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "FadFader2Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader2Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.slot_fader_3": {
+   "name": "FADER 3",
+   "long": "Slot fader 3",
+   "part": "fader",
+   "category": "fader",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "FadFader3Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader3Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.slot_fader_4": {
+   "name": "FADER 4",
+   "long": "Slot fader 4",
+   "part": "fader",
+   "category": "fader",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "FadFader4Left",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader4Left",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.touchstrip": {
+   "name": "TOUCHSTRIP",
+   "long": "Touchstrip",
+   "part": "touchstrip",
+   "category": "touchstrip",
+   "section": "LEFT DECK · A / C",
+   "inputs": [
+    {
+     "id": "TstTouchstripLeft",
+     "kind": "strip",
+     "role": "Position"
+    },
+    {
+     "id": "BtnTouchstripLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": {
+    "type": "bar",
+    "report": 128,
+    "offsets": [
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93
+    ]
+   }
+  },
+  "left.display_btn_1": {
+   "name": "D1",
+   "long": "Display button 1",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_01",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_2": {
+   "name": "D2",
+   "long": "Display button 2",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_02",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_3": {
+   "name": "D3",
+   "long": "Display button 3",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_03",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_4": {
+   "name": "D4",
+   "long": "Display button 4",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_04",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_5": {
+   "name": "D5",
+   "long": "Display button 5",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_05",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_6": {
+   "name": "D6",
+   "long": "Display button 6",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_06",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_7": {
+   "name": "D7",
+   "long": "Display button 7",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_07",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_btn_8": {
+   "name": "D8",
+   "long": "Display button 8",
+   "part": "display-key",
+   "category": "button",
+   "section": "LEFT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_LEFT_BTN_08",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "left.display_screen": {
+   "name": "DISPLAY",
+   "long": "Left color display",
+   "part": "display-screen",
+   "category": "display",
+   "section": "LEFT DISPLAY",
+   "inputs": [],
+   "led": null
+  },
+  "left.fx_button_1": {
+   "name": "FX 1",
+   "long": "FX Button 1",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "BtnFx1ButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 26,
+    "out": "FX_UNIT1_ON"
+   }
+  },
+  "left.fx_button_2": {
+   "name": "FX 2",
+   "long": "FX Button 2",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "BtnFx2ButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 27,
+    "out": "FX_UNIT1_BTN1"
+   }
+  },
+  "left.fx_button_3": {
+   "name": "FX 3",
+   "long": "FX Button 3",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "BtnFx3ButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 28,
+    "out": "FX_UNIT1_BTN2"
+   }
+  },
+  "left.fx_button_4": {
+   "name": "FX 4",
+   "long": "FX Button 4",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "BtnFx4ButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 29,
+    "out": "FX_UNIT1_BTN3"
+   }
+  },
+  "left.fx_select": {
+   "name": "FX SELECT",
+   "long": "FX Select",
+   "part": "key",
+   "category": "button",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "BtnSelectButtonLeft",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 128,
+    "offset": 25,
+    "out": "HID_OUT_80_24"
+   }
+  },
+  "left.fx_knob_1": {
+   "name": "FX 1",
+   "long": "FX Knob 1",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "KnbFx1KnobLeft",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx1KnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.fx_knob_2": {
+   "name": "FX 2",
+   "long": "FX Knob 2",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "KnbFx2KnobLeft",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx2KnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.fx_knob_3": {
+   "name": "FX 3",
+   "long": "FX Knob 3",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "KnbFx3KnobLeft",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx3KnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "left.fx_knob_4": {
+   "name": "FX 4",
+   "long": "FX Knob 4",
+   "part": "dial",
+   "category": "rotary",
+   "section": "LEFT FX",
+   "inputs": [
+    {
+     "id": "KnbFx4KnobLeft",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx4KnobLeft",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.cue_pfl": {
+   "name": "CUE / PFL",
+   "long": "Cue / PFL A",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "BtnPflAMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.fx1": {
+   "name": "FX 1",
+   "long": "FX Assign 1 A",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "BtnFxassLAMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 47,
+    "out": "FX_ASSIGN1_A"
+   }
+  },
+  "mixer.a.fx2": {
+   "name": "FX 2",
+   "long": "FX Assign 2 A",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "BtnFxassRAMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 48,
+    "out": "FX_ASSIGN2_A"
+   }
+  },
+  "mixer.a.filter_btn": {
+   "name": "FILTER",
+   "long": "Filter button A",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "BtnMixerFilterAMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.thru": {
+   "name": "THRU",
+   "long": "Traktor / Direct Thru A",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL A",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.a.filter_knob": {
+   "name": "FILTER",
+   "long": "Filter knob A",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "KnbFilterAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.gain": {
+   "name": "GAIN",
+   "long": "Gain A",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "KnbGainAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.hi": {
+   "name": "HI",
+   "long": "Hi EQ A",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "KnbHiAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.low": {
+   "name": "LOW",
+   "long": "Low EQ A",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "KnbLowAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.mid": {
+   "name": "MID",
+   "long": "Mid EQ A",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "KnbMidAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.a.linefader": {
+   "name": "FADER A",
+   "long": "Line fader A",
+   "part": "fader",
+   "category": "fader",
+   "section": "MIXER CHANNEL A",
+   "inputs": [
+    {
+     "id": "FadLinefaderAMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.cue_pfl": {
+   "name": "CUE / PFL",
+   "long": "Cue / PFL B",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "BtnPflBMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.fx1": {
+   "name": "FX 1",
+   "long": "FX Assign 1 B",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "BtnFxassLBMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 51,
+    "out": "FX_ASSIGN1_B"
+   }
+  },
+  "mixer.b.fx2": {
+   "name": "FX 2",
+   "long": "FX Assign 2 B",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "BtnFxassRBMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 52,
+    "out": "FX_ASSIGN2_B"
+   }
+  },
+  "mixer.b.filter_btn": {
+   "name": "FILTER",
+   "long": "Filter button B",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "BtnMixerFilterBMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.thru": {
+   "name": "THRU",
+   "long": "Traktor / Direct Thru B",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL B",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.b.filter_knob": {
+   "name": "FILTER",
+   "long": "Filter knob B",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "KnbFilterBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.gain": {
+   "name": "GAIN",
+   "long": "Gain B",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "KnbGainBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.hi": {
+   "name": "HI",
+   "long": "Hi EQ B",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "KnbHiBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.low": {
+   "name": "LOW",
+   "long": "Low EQ B",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "KnbLowBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.mid": {
+   "name": "MID",
+   "long": "Mid EQ B",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "KnbMidBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.b.linefader": {
+   "name": "FADER B",
+   "long": "Line fader B",
+   "part": "fader",
+   "category": "fader",
+   "section": "MIXER CHANNEL B",
+   "inputs": [
+    {
+     "id": "FadLinefaderBMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.cue_pfl": {
+   "name": "CUE / PFL",
+   "long": "Cue / PFL C",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "BtnPflCMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.fx1": {
+   "name": "FX 1",
+   "long": "FX Assign 1 C",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "BtnFxassLCMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 45,
+    "out": "HID_OUT_82_44"
+   }
+  },
+  "mixer.c.fx2": {
+   "name": "FX 2",
+   "long": "FX Assign 2 C",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "BtnFxassRCMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 46,
+    "out": "HID_OUT_82_45"
+   }
+  },
+  "mixer.c.filter_btn": {
+   "name": "FILTER",
+   "long": "Filter button C",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "BtnMixerFilterCMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.thru": {
+   "name": "THRU",
+   "long": "Traktor / Direct Thru C",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL C",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.c.filter_knob": {
+   "name": "FILTER",
+   "long": "Filter knob C",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "KnbFilterCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.gain": {
+   "name": "GAIN",
+   "long": "Gain C",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "KnbGainCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.hi": {
+   "name": "HI",
+   "long": "Hi EQ C",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "KnbHiCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.low": {
+   "name": "LOW",
+   "long": "Low EQ C",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "KnbLowCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.mid": {
+   "name": "MID",
+   "long": "Mid EQ C",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "KnbMidCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.c.linefader": {
+   "name": "FADER C",
+   "long": "Line fader C",
+   "part": "fader",
+   "category": "fader",
+   "section": "MIXER CHANNEL C",
+   "inputs": [
+    {
+     "id": "FadLinefaderCMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.cue_pfl": {
+   "name": "CUE / PFL",
+   "long": "Cue / PFL D",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "BtnPflDMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.fx1": {
+   "name": "FX 1",
+   "long": "FX Assign 1 D",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "BtnFxassLDMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 53,
+    "out": "HID_OUT_82_52"
+   }
+  },
+  "mixer.d.fx2": {
+   "name": "FX 2",
+   "long": "FX Assign 2 D",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "BtnFxassRDMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 54,
+    "out": "HID_OUT_82_53"
+   }
+  },
+  "mixer.d.filter_btn": {
+   "name": "FILTER",
+   "long": "Filter button D",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "BtnMixerFilterDMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.thru": {
+   "name": "THRU",
+   "long": "Traktor / Direct Thru D",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER CHANNEL D",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.d.filter_knob": {
+   "name": "FILTER",
+   "long": "Filter knob D",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "KnbFilterDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.gain": {
+   "name": "GAIN",
+   "long": "Gain D",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "KnbGainDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.hi": {
+   "name": "HI",
+   "long": "Hi EQ D",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "KnbHiDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.low": {
+   "name": "LOW",
+   "long": "Low EQ D",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "KnbLowDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.mid": {
+   "name": "MID",
+   "long": "Mid EQ D",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "KnbMidDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.d.linefader": {
+   "name": "FADER D",
+   "long": "Line fader D",
+   "part": "fader",
+   "category": "fader",
+   "section": "MIXER CHANNEL D",
+   "inputs": [
+    {
+     "id": "FadLinefaderDMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "mixer.quantize": {
+   "name": "QUANT",
+   "long": "Quantize",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER GLOBAL",
+   "inputs": [
+    {
+     "id": "BtnQuantizeMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 50,
+    "out": "QUANTIZE"
+   }
+  },
+  "mixer.snap": {
+   "name": "SNAP",
+   "long": "Snap",
+   "part": "key",
+   "category": "button",
+   "section": "MIXER GLOBAL",
+   "inputs": [
+    {
+     "id": "BtnSnapMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 130,
+    "offset": 49,
+    "out": "SNAP"
+   }
+  },
+  "mixer.tempo": {
+   "name": "TEMPO",
+   "long": "Tempo encoder",
+   "part": "dial",
+   "category": "rotary",
+   "section": "MIXER GLOBAL",
+   "inputs": [
+    {
+     "id": "EncTempoMixer",
+     "kind": "encoder",
+     "role": "Rotation"
+    },
+    {
+     "id": "BtnTempoMixer",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "mixer.crossfader": {
+   "name": "Crossfader",
+   "long": "Crossfader",
+   "part": "crossfader",
+   "category": "fader",
+   "section": "MIXER GLOBAL",
+   "inputs": [
+    {
+     "id": "XfdCrossfaderMixer",
+     "kind": "analog",
+     "role": "Position"
+    }
+   ],
+   "led": null
+  },
+  "right.back": {
+   "name": "BACK",
+   "long": "Back",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnBackButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 38,
+    "out": "HID_OUT_81_37"
+   }
+  },
+  "right.capture": {
+   "name": "CAPTURE",
+   "long": "Capture",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnCaptureButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 39,
+    "out": "HID_OUT_81_38"
+   }
+  },
+  "right.cue": {
+   "name": "CUE",
+   "long": "Cue",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnCueButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 59,
+    "out": "CUE_RIGHT"
+   }
+  },
+  "right.deck_switch": {
+   "name": "DECK",
+   "long": "Deck switch",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "PHYSICAL_DECK_BUTTON_RIGHT",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "deck",
+    "white": [
+     129,
+     54
+    ],
+    "blue": [
+     129,
+     55
+    ]
+   }
+  },
+  "right.edit": {
+   "name": "EDIT",
+   "long": "Edit",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnEditButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 40,
+    "out": "HID_OUT_81_39"
+   }
+  },
+  "right.flux": {
+   "name": "FLUX",
+   "long": "Flux",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnFluxButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 53,
+    "out": "FLUX_RIGHT"
+   }
+  },
+  "right.freeze": {
+   "name": "FREEZE",
+   "long": "Freeze",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnSliceButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 50,
+    "out": "FREEZE_RIGHT"
+   }
+  },
+  "right.hotcue": {
+   "name": "HOTCUE",
+   "long": "Hotcue",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnHotcueButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 46,
+    "out": "HID_OUT_81_45"
+   }
+  },
+  "right.loop": {
+   "name": "LOOP",
+   "long": "Loop",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnLoopButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 48,
+    "out": "LOOP_BUTTON_RIGHT"
+   }
+  },
+  "right.deck_on_1": {
+   "name": "ON 1",
+   "long": "ON button 1",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnOnButton1Right",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_on_2": {
+   "name": "ON 2",
+   "long": "ON button 2",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnOnButton2Right",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_on_3": {
+   "name": "ON 3",
+   "long": "ON button 3",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnOnButton3Right",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_on_4": {
+   "name": "ON 4",
+   "long": "ON button 4",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnOnButton4Right",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.play": {
+   "name": "PLAY",
+   "long": "Play",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPlayButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 60,
+    "out": "PLAY_RIGHT"
+   }
+  },
+  "right.remix": {
+   "name": "REMIX",
+   "long": "Remix",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnRemixButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 52,
+    "out": "REMIX_RIGHT"
+   }
+  },
+  "right.shift": {
+   "name": "SHIFT",
+   "long": "Shift",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnShiftButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 56,
+    "out": "HID_OUT_81_55"
+   }
+  },
+  "right.sync": {
+   "name": "SYNC",
+   "long": "Sync",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnSyncButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 58,
+    "out": "SYNC_RIGHT"
+   }
+  },
+  "right.pad_1": {
+   "name": "PAD 1",
+   "long": "Pad 1",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad1Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 1,
+    "out": "HOTCUE_1_RIGHT"
+   }
+  },
+  "right.pad_2": {
+   "name": "PAD 2",
+   "long": "Pad 2",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad2Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 4,
+    "out": "HOTCUE_2_RIGHT"
+   }
+  },
+  "right.pad_3": {
+   "name": "PAD 3",
+   "long": "Pad 3",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad3Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 7,
+    "out": "HOTCUE_3_RIGHT"
+   }
+  },
+  "right.pad_4": {
+   "name": "PAD 4",
+   "long": "Pad 4",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad4Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 10,
+    "out": "HOTCUE_4_RIGHT"
+   }
+  },
+  "right.pad_5": {
+   "name": "PAD 5",
+   "long": "Pad 5",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad5Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 13,
+    "out": "HOTCUE_5_RIGHT"
+   }
+  },
+  "right.pad_6": {
+   "name": "PAD 6",
+   "long": "Pad 6",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad6Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 16,
+    "out": "HOTCUE_6_RIGHT"
+   }
+  },
+  "right.pad_7": {
+   "name": "PAD 7",
+   "long": "Pad 7",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad7Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 19,
+    "out": "HOTCUE_7_RIGHT"
+   }
+  },
+  "right.pad_8": {
+   "name": "PAD 8",
+   "long": "Pad 8",
+   "part": "pad",
+   "category": "pad",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "BtnPad8Right",
+     "kind": "pad",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "rgb",
+    "report": 129,
+    "offset": 22,
+    "out": "HOTCUE_8_RIGHT"
+   }
+  },
+  "right.browse": {
+   "name": "BROWSE",
+   "long": "Browse encoder",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EncBrowseKnobRight",
+     "kind": "encoder",
+     "role": "Rotation"
+    },
+    {
+     "id": "BtnBrowseKnobRight",
+     "kind": "button",
+     "role": "Appui"
+    },
+    {
+     "id": "CapBrowseKnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.loop_encoder": {
+   "name": "LOOP",
+   "long": "Loop encoder",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EncLoopKnobRight",
+     "kind": "encoder",
+     "role": "Rotation"
+    },
+    {
+     "id": "BtnLoopKnobRight",
+     "kind": "button",
+     "role": "Appui"
+    },
+    {
+     "id": "CapLoopKnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 65,
+    "out": "LOOP_RING_RIGHT"
+   }
+  },
+  "right.deck_knob_1": {
+   "name": "KNOB 1",
+   "long": "Performance knob 1",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EndKnob1Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob1Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_knob_2": {
+   "name": "KNOB 2",
+   "long": "Performance knob 2",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EndKnob2Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob2Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_knob_3": {
+   "name": "KNOB 3",
+   "long": "Performance knob 3",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EndKnob3Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob3Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.deck_knob_4": {
+   "name": "KNOB 4",
+   "long": "Performance knob 4",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "EndKnob4Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapKnob4Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.slot_fader_1": {
+   "name": "FADER 1",
+   "long": "Slot fader 1",
+   "part": "fader",
+   "category": "fader",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "FadFader1Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader1Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.slot_fader_2": {
+   "name": "FADER 2",
+   "long": "Slot fader 2",
+   "part": "fader",
+   "category": "fader",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "FadFader2Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader2Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.slot_fader_3": {
+   "name": "FADER 3",
+   "long": "Slot fader 3",
+   "part": "fader",
+   "category": "fader",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "FadFader3Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader3Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.slot_fader_4": {
+   "name": "FADER 4",
+   "long": "Slot fader 4",
+   "part": "fader",
+   "category": "fader",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "FadFader4Right",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFader4Right",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.touchstrip": {
+   "name": "TOUCHSTRIP",
+   "long": "Touchstrip",
+   "part": "touchstrip",
+   "category": "touchstrip",
+   "section": "RIGHT DECK · B / D",
+   "inputs": [
+    {
+     "id": "TstTouchstripRight",
+     "kind": "strip",
+     "role": "Position"
+    },
+    {
+     "id": "BtnTouchstripRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": {
+    "type": "bar",
+    "report": 129,
+    "offsets": [
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93
+    ]
+   }
+  },
+  "right.display_btn_1": {
+   "name": "D1",
+   "long": "Display button 1",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_01",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_2": {
+   "name": "D2",
+   "long": "Display button 2",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_02",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_3": {
+   "name": "D3",
+   "long": "Display button 3",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_03",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_4": {
+   "name": "D4",
+   "long": "Display button 4",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_04",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_5": {
+   "name": "D5",
+   "long": "Display button 5",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_05",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_6": {
+   "name": "D6",
+   "long": "Display button 6",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_06",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_7": {
+   "name": "D7",
+   "long": "Display button 7",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_07",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_btn_8": {
+   "name": "D8",
+   "long": "Display button 8",
+   "part": "display-key",
+   "category": "button",
+   "section": "RIGHT DISPLAY",
+   "inputs": [
+    {
+     "id": "DISPLAY_RIGHT_BTN_08",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": null
+  },
+  "right.display_screen": {
+   "name": "DISPLAY",
+   "long": "Right color display",
+   "part": "display-screen",
+   "category": "display",
+   "section": "RIGHT DISPLAY",
+   "inputs": [],
+   "led": null
+  },
+  "right.fx_button_1": {
+   "name": "FX 1",
+   "long": "FX Button 1",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "BtnFx1ButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 26,
+    "out": "FX_UNIT2_ON"
+   }
+  },
+  "right.fx_button_2": {
+   "name": "FX 2",
+   "long": "FX Button 2",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "BtnFx2ButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 27,
+    "out": "FX_UNIT2_BTN1"
+   }
+  },
+  "right.fx_button_3": {
+   "name": "FX 3",
+   "long": "FX Button 3",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "BtnFx3ButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 28,
+    "out": "FX_UNIT2_BTN2"
+   }
+  },
+  "right.fx_button_4": {
+   "name": "FX 4",
+   "long": "FX Button 4",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "BtnFx4ButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 29,
+    "out": "FX_UNIT2_BTN3"
+   }
+  },
+  "right.fx_select": {
+   "name": "FX SELECT",
+   "long": "FX Select",
+   "part": "key",
+   "category": "button",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "BtnSelectButtonRight",
+     "kind": "button",
+     "role": "Appui"
+    }
+   ],
+   "led": {
+    "type": "mono",
+    "report": 129,
+    "offset": 25,
+    "out": "HID_OUT_81_24"
+   }
+  },
+  "right.fx_knob_1": {
+   "name": "FX 1",
+   "long": "FX Knob 1",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "KnbFx1KnobRight",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx1KnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.fx_knob_2": {
+   "name": "FX 2",
+   "long": "FX Knob 2",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "KnbFx2KnobRight",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx2KnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.fx_knob_3": {
+   "name": "FX 3",
+   "long": "FX Knob 3",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "KnbFx3KnobRight",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx3KnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "right.fx_knob_4": {
+   "name": "FX 4",
+   "long": "FX Knob 4",
+   "part": "dial",
+   "category": "rotary",
+   "section": "RIGHT FX",
+   "inputs": [
+    {
+     "id": "KnbFx4KnobRight",
+     "kind": "analog",
+     "role": "Position"
+    },
+    {
+     "id": "CapFx4KnobRight",
+     "kind": "touch",
+     "role": "Toucher"
+    }
+   ],
+   "led": null
+  },
+  "mixer.main": {
+   "name": "MAIN",
+   "long": "MAIN volume",
+   "part": "dial",
+   "category": "rotary",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.mic1": {
+   "name": "MIC 1",
+   "long": "MIC 1",
+   "part": "key",
+   "category": "button",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.mic2": {
+   "name": "MIC 2",
+   "long": "MIC 2",
+   "part": "key",
+   "category": "button",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.booth": {
+   "name": "BOOTH",
+   "long": "BOOTH volume",
+   "part": "dial",
+   "category": "rotary",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.cue_mix": {
+   "name": "CUE MIX",
+   "long": "CUE MIX",
+   "part": "dial",
+   "category": "rotary",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  },
+  "mixer.cue_vol": {
+   "name": "CUE VOL",
+   "long": "CUE VOL",
+   "part": "dial",
+   "category": "rotary",
+   "section": "CENTER MIXER · ANALOG / AUXILIARY",
+   "inputs": [],
+   "led": null
+  }
+ }
+}

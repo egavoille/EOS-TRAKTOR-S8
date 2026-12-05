@@ -1,0 +1,3 @@
+# Linux : accès au S8 sans root (copier dans /etc/udev/rules.d/ puis débrancher/rebrancher)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="17cc", ATTRS{idProduct}=="1370", MODE="0666"
+KERNEL=="hidraw*", ATTRS{idVendor}=="17cc", ATTRS{idProduct}=="1370", MODE="0666"
