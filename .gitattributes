@@ -1,0 +1,11 @@
+# Lanceurs Windows : fins de ligne CRLF obligatoires
+*.bat     text eol=crlf
+*.ps1     text eol=crlf
+# Lanceurs macOS / Linux : LF
+*.command text eol=lf
+*.rules   text eol=lf
+*.py      text eol=lf
+# Fichiers binaires
+*.png  binary
+*.gif  binary
+*.ttf  binary
