@@ -1,0 +1,16 @@
+# Environnement Python créé par les lanceurs
+.venv/
+__pycache__/
+*.pyc
+
+# Réglages et journaux propres à chaque installation
+s8_eos_config.json
+s8_eos_config.json.tmp
+diag_ecrans.txt
+redemarrage_ecrans.txt
+
+# Systèmes
+.DS_Store
+Thumbs.db
+desktop.ini
+.pytest_cache/
